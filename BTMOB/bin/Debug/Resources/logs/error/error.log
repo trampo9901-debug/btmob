@@ -1,0 +1,36 @@
+[2026-05-17 18:06:19]-[BTMOB-ERROR]==>[PING FAIL151.243.219.123]==>[request timeout x89]
+
+[2026-05-18 08:57:32]-[BTMOB-ERROR]==>[PING FAIL151.243.219.123]==>[unknown error x88]
+
+[2026-06-10 07:58:02]-[BTMOB-ERROR]==>[iconsloader_DoWork]==>[[2026/06/10 07:58:02]
+ERROR:
+
+
+
+Message:
+Invoke or BeginInvoke cannot be called on a control until the window handle has been created.
+
+
+
+StackTrace:
+   at System.Windows.Forms.Control.MarshaledInvoke(Control caller, Delegate method, Object[] args, Boolean synchronous)
+   at System.Windows.Forms.Control.Invoke(Delegate method, Object[] args)
+   at System.Windows.Forms.Control.Invoke(Delegate method)
+   at BTMOB.ApkMaker.iconsloader_DoWork(Object sender, DoWorkEventArgs e) in E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\forms\ApkMaker.vb:line 821
+
+
+
+InnerException Message:
+null
+
+
+
+InnerException StackTrace:
+null
+
+
+
+Data:
+None
+]
+

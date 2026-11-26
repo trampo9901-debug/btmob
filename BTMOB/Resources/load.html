@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connecting...</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #00060F;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #E0E0E0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+
+        img {
+            width: 120px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.8));
+        }
+
+        h1 {
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: #02B075;
+            text-shadow: 0 0 20px #02B075;
+            margin: 0 0 20px;
+        }
+
+        .status {
+            font-size: 1.1rem;
+            color: #007f54;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            animation: pulseText 2s infinite;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 10;
+        }
+
+        @keyframes pulseText {
+            0%, 100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+
+
+        /* 🦇 SVG Bat styling */
+        .bat {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            opacity: 0;
+            transform-origin: center;
+            animation: flap 0.4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 8px 1E88E5);
+        }
+
+            .bat svg {
+                width: 100%;
+                height: 100%;
+                fill: #000;
+                stroke: #06d38fa1;
+                stroke-width: 1.2;
+            }
+
+        @keyframes flap {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1) rotate(-8deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(8deg);
+            }
+        }
+    </style>
+</head>
+<body onselectstart="return false;" ondragstart="return false;" oncontextmenu="return false;">
+
+    <img src="data:image/png;base64,[BASE-ICO]" onerror="this.style.display='none'" alt="Logo" />
+    <h1>BTMOB</h1>
+    <div id="status" class="status">Connecting to...</div>
+
+    <script>
+        // Smoothly update status text
+        function updateStatus(newText) {
+            const el = document.getElementById('status');
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(-5px)';
+            setTimeout(() => {
+                el.textContent = newText;
+                el.style.transform = 'translateY(0)';
+                el.style.opacity = '1';
+            }, 300);
+        }
+
+        // Create bat element with SVG
+        function createBat() {
+            const bat = document.createElement('div');
+            bat.className = 'bat';
+            bat.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28px"
+                 viewBox="0 0 24 24" fill="#fff" stroke="#fff"
+                 stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+              <path d="M17 16c.74 -2.286 2.778 -3.762 5 -3
+                       c-.173 -2.595 .13 -5.314 -2 -7.5
+                       c-1.708 2.648 -3.358 2.557 -5 2.5v-4
+                       l-3 2l-3 -2v4c-1.642 .057 -3.292 .148 -5 -2.5
+                       c-2.13 2.186 -1.827 4.905 -2 7.5
+                       c2.222 -.762 4.26 .714 5 3
+                       c2.593 0 3.889 .952 5 4
+                       c1.111 -3.048 2.407 -4 5 -4z" />
+              <path d="M9 8a3 3 0 0 0 6 0" />
+            </svg>
+          `;
+            document.body.appendChild(bat);
+
+            // flight parameters
+            const fromLeft = Math.random() > 0.5;
+            const startX = fromLeft ? -50 : window.innerWidth + 50;
+            const endX = fromLeft ? window.innerWidth + 100 : -100;
+            const startY = Math.random() * (window.innerHeight * 0.8);
+            const duration = 5000 + Math.random() * 4000;
+            const scale = 0.4 + Math.random() * 0.9;
+
+            bat.style.top = `${startY}px`;
+            bat.style.left = `${startX}px`;
+            bat.style.transform = `scale(${scale})`;
+
+            const startTime = performance.now();
+            function animateBat(time) {
+                const progress = (time - startTime) / duration;
+                if (progress >= 1) { bat.remove(); return; }
+
+                const x = startX + (endX - startX) * progress;
+                const y = startY + Math.sin(progress * Math.PI * 3) * 40;
+                const opacity = progress < 0.1 ? progress * 10 : progress > 0.9 ? (1 - progress) * 10 : 1;
+
+                bat.style.left = `${x}px`;
+                bat.style.top = `${y}px`;
+                bat.style.opacity = opacity;
+                requestAnimationFrame(animateBat);
+            }
+            requestAnimationFrame(animateBat);
+        }
+
+        // Spawn bats randomly
+        setInterval(() => {
+            if (Math.random() < 0.7) createBat();
+        }, 800);
+
+        window.addEventListener("contextmenu", function (e) {
+            e.preventDefault(); // Disable right-click
+        });
+
+    </script>
+</body>
+</html>

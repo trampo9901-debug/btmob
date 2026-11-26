@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="[LNG]">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Builder (Visual)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #060a0f;
+            --panel: #0e1621;
+            --muted: #91a3b6;
+            --text: #e6edf3;
+            --accent: #02b075;
+            --accent-2: #26d8a7;
+            --danger: #e21014;
+            --border: #1a2533;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* GENERAL */
+        body {
+            margin: 0;
+            padding: 5px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--accent), var(--accent-2));
+            border-radius: 8px;
+        }
+
+        /* MAIN CONTAINER = like .wrap panel */
+        .container {
+            background: var(--panel);
+            padding: 10px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            h2 i {
+                color: var(--accent-2);
+            }
+
+        /* TOP COMMAND ROW (like header controls) */
+        .command-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+            .command-row select,
+            .command-row input,
+            .myPromptInput {
+                padding: 8px 10px;
+                background: rgba(12, 18, 32, 0.96);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 10px;
+                color: #d5deea;
+                font-size: 0.85rem;
+                outline: none;
+                flex: 1;
+                min-width: 140px;
+                transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, transform 0.12s ease;
+            }
+
+                .command-row select:focus,
+                .command-row input:focus,
+                .myPromptInput:focus {
+                    border-color: var(--accent);
+                    background: rgba(12, 22, 40, 0.98);
+                    box-shadow: 0 0 0 1px rgba(7, 197, 133, 0.45), 0 0 24px rgba(7, 197, 133, 0.32);
+                    transform: translateY(-1px);
+                }
+
+        #dynamicInputs {
+            flex: 3;
+            display: flex;
+            gap: 5px;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* HELP BOX (like subtle info panel) */
+        .help-box {
+            background: rgba(6, 10, 15, 0.98);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-2);
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        /* LAYOUT SPLIT (commands + saved bots) */
+        .boxtoo {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .boxleft {
+            flex: 1 1 0;
+            min-width: 260px;
+            background: linear-gradient(145deg, #0d1722 0%, #0a1119 100%);
+            padding: 10px;
+            margin: 4px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .saved-bots {
+            margin-top: 4px;
+            background: linear-gradient(145deg, #0d1722 0%, #0a1119 100%);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            width: 360px;
+            min-width: 250px;
+        }
+
+            .saved-bots h2 {
+                margin-top: 0;
+            }
+
+        .bot-actions {
+            margin: 6px 0 10px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            text-align: right;
+        }
+
+        /* BUTTONS – keep same spirit as other pages */
+        button {
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            background: #0b1420;
+            color: var(--muted);
+            transition: 0.18s ease;
+        }
+
+        button {
+            margin-right: 4px;
+        }
+
+        .add-btn {
+            background: var(--panel);
+            border-color: var(--border);
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+        }
+
+            .add-btn:hover {
+                color: var(--accent-2);
+                border-color: var(--accent-2);
+                box-shadow: 0 0 10px var(--accent-2);
+                background: #101a28;
+                transform: translateY(-1px);
+            }
+
+        .save-btn {
+            background: transparent;
+            color: var(--accent-2);
+            border-radius: 0;
+            border-bottom: 2px solid var(--accent-2);
+        }
+
+            .save-btn:hover {
+                color: #ffffff;
+                border-bottom-color: #ffffff;
+                transform: translateY(-1px);
+            }
+
+        .clear-btn {
+            background: transparent;
+            color: rgba(148, 163, 184, 0.9);
+            border-radius: 0;
+            border-bottom: 2px solid rgba(148, 163, 184, 0.7);
+        }
+
+            .clear-btn:hover {
+                color: var(--danger);
+                border-bottom-color: var(--danger);
+                transform: translateY(-1px);
+            }
+
+        .bot-actions button {
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: #020617;
+            color: var(--accent-2);
+            border-color: rgba(38, 216, 167, 0.7);
+            font-size: 0.76rem;
+        }
+
+            .bot-actions button:hover {
+                background: var(--accent-2);
+                color: #020617;
+                transform: translateY(-1px);
+                box-shadow: 0 0 12px rgba(38, 216, 167, 0.8);
+            }
+
+        /* COMMAND LIST PANEL (like table body look) */
+        .commands-display {
+            background: linear-gradient(145deg, #0d1722 0%, #0a1119 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px;
+            border-radius: 10px;
+            margin-top: 6px;
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+            .commands-display ul {
+                list-style: none;
+                padding-left: 0;
+                margin: 0;
+            }
+
+            .commands-display li {
+                padding: 6px 6px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.8rem;
+                color: var(--muted);
+            }
+
+                .commands-display li:last-child {
+                    border-bottom: none;
+                }
+
+        .command-drag {
+            cursor: grab;
+            margin-right: 8px;
+            color: rgba(148, 163, 184, 0.9);
+        }
+
+        /* Saved bot entry rows */
+        .bot-entry {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            margin-bottom: 6px;
+            background: radial-gradient(circle at 0 0, rgba(38, 216, 167, 0.16), transparent 60%);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .bot-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+            .bot-info strong {
+                font-size: 0.86rem;
+                color: var(--text);
+            }
+
+            .bot-info i {
+                font-size: 1.1rem;
+                color: var(--accent-2);
+            }
+
+        /* Custom prompt overlay (the small dialog) */
+        .myPromptBackdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 10, 15, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+            .myPromptBackdrop.show {
+                display: flex;
+            }
+
+        .myPromptBox {
+            background: #020617;
+            padding: 16px 16px 12px;
+            border-radius: 12px;
+            width: 360px;
+            max-width: 90vw;
+            box-shadow: 0 0 24px rgba(38, 216, 167, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+        }
+
+            .myPromptBox h3 {
+                margin: 0;
+                font-size: 0.96rem;
+                padding: 6px 2px 10px;
+                color: var(--text);
+            }
+
+        .myPromptInput {
+            width: 100%;
+            margin: 6px 0 4px;
+        }
+
+        .myPromptBtns {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+            .myPromptBtns button {
+                margin-left: 6px;
+                padding: 6px 12px;
+            }
+
+        #myPromptOk {
+            background: transparent;
+            color: var(--accent-2);
+            border-radius: 0;
+            border-bottom: 2px solid var(--accent-2);
+        }
+
+            #myPromptOk:hover {
+                color: #ffffff;
+                border-bottom-color: #ffffff;
+                transform: translateY(-1px);
+            }
+
+        #myPromptCancel {
+            background: transparent;
+            color: rgba(148, 163, 184, 0.9);
+            border-radius: 0;
+            border-bottom: 2px solid rgba(148, 163, 184, 0.7);
+        }
+
+            #myPromptCancel:hover {
+                color: var(--danger);
+                border-bottom-color: var(--danger);
+                transform: translateY(-1px);
+            }
+
+        @media (max-width: 720px) {
+            .boxtoo {
+                flex-direction: column;
+            }
+
+            .saved-bots {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+    <div class="myPromptBackdrop" id="myPromptBackdrop">
+        <div class="myPromptBox">
+            <h3 id="myPromptTitle">Enter a value</h3>
+            <input type="text" id="myPromptInput" class="myPromptInput">
+            <div class="myPromptBtns">
+                <button id="myPromptCancel">Cancel</button>
+                <button id="myPromptOk">OK</button>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+
+        <div class="command-row">
+            <select id="actionSelect" onchange="updateInputs()">
+                <option value="click">Click</option>
+                <option value="sleep">Sleep</option>
+                <option value="scroll">Scroll</option>
+                <option value="open">Open App</option>
+                <option value="navigate">Navigate</option>
+                <option value="repeat">Repeat</option>
+                <option value="endrepeat">End Repeat</option>
+                <option value="openlink">Open Link</option>
+                <option value="pasteit">Paste text</option>
+                <option value="stealth">Stealth</option>
+                <option value="waitfor">Wait For</option>
+                <option value="check">Toggle</option>
+            </select>
+            <div id="dynamicInputs" style="flex: 3;"></div>
+            <button data-i18n="add" class="add-btn" onclick="addCommand()"><i class="fas fa-plus"></i> Add</button>
+        </div>
+        <div class="help-box" id="helpBox">Select a command to see instructions.</div>
+        <div class="boxtoo">
+            <div class="boxleft">
+                <h2 data-i18n="currentCommands"><i class="fas fa-code"></i> Current Command List</h2>
+                <div class="command-controls">
+                    <button data-i18n="clearAll" class="clear-btn" onclick="clearCommands()"><i class="fas fa-trash"></i></button>
+                    <button data-i18n="saveBot" class="save-btn" onclick="saveBotScript()"><i class="fas fa-save"></i></button>
+                </div>
+                <div class="commands-display" id="commandsOutput">
+                    <ul id="commandList"></ul>
+                </div>
+
+            </div>
+            <div class="saved-bots">
+                <h2 data-i18n="savedBots"><i class="fas fa-database"></i> Saved Bots</h2>
+                <div class="bot-actions" style="text-align:right; margin: 6px 0 10px;display: flex;justify-content: center;">
+                    <button onclick="importBot()" title="Import"><i class="fas fa-file-import"></i> Import BOT</button>
+                </div>
+
+                <div id="savedBotList"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<!-- --------------START TRANSLATE -->
+<script>
+    const translations = {
+        en: {
+            createBot: "Create automation BOT",
+            add: "Add",
+            currentCommands: "Current Command List",
+            clearAll: "",
+            saveBot: "",
+            testBot: "Test Bot",
+            savedBots: "Saved Bots",
+            helpMessages: {
+                click: 'Click a UI element by Text, ID, Class, or screen Location.',
+                sleep: 'Pause the bot for a number of milliseconds (1000 = 1 Sec).',
+                scroll: 'Scroll in the selected direction (Up, Down, Left, Right).',
+                open: 'Open an app by its package name (e.g., com.android.settings).',
+                navigate: 'Perform a global action: Home, Recents, or Back.',
+                repeat: 'Repeat a block of commands a specific number of times.',
+                endrepeat: 'Ends a previously started repeat block.',
+                openlink: 'Open a web link in browser or inside app using package name.',
+                pasteit: 'Paste text into current active text box',
+                check: 'Find toggle/checkbox element and Enable or Disable it',
+                stealth: 'Stealth ON, cover the screen with black screen while running for privacy.',
+                waitfor: 'Make the bot wait for event to happen, like wait for settings to open.'
+            }
+        },
+        ar: {
+            createBot: "إنشاء روبوت تلقائي",
+            add: "إضافة",
+            currentCommands: "قائمة الأوامر الحالية",
+            clearAll: "",
+            saveBot: "",
+            testBot: "اختبار الروبوت",
+            savedBots: "الروبوتات المحفوظة",
+            helpMessages: {
+                click: 'انقر على عنصر واجهة مستخدم عن طريق النص أو المعرف أو الفئة أو الموقع.',
+                sleep: '(1000 = 1 Sec) أوقف الروبوت لعدد من الملي ثانية.',
+                scroll: 'قم بالتمرير في الاتجاه المحدد (أعلى، أسفل، يسار، يمين).',
+                open: 'افتح تطبيقًا باستخدام اسم الحزمة (مثال: com.android.settings).',
+                navigate: 'قم بإجراء إجراء عام: الصفحة الرئيسية، أو التطبيقات الأخيرة، أو الرجوع.',
+                repeat: 'كرر مجموعة من الأوامر لعدد معين من المرات.',
+                endrepeat: 'ينهي كتلة التكرار التي تم بدؤها سابقًا.',
+                openlink: 'افتح رابط ويب في المتصفح أو داخل التطبيق باستخدام اسم الحزمة.',
+                pasteit: 'لصق النص في مربع النص النشط الحالي',
+                check: 'العثور على عنصر التبديل/خانة الاختيار وتفعيله أو تعطيله',
+                stealth: 'التخفّي قيد التشغيل، قم بتغطية الشاشة بشاشة سوداء أثناء التشغيل للحفاظ على الخصوصية.',
+                waitfor: 'اجعل الروبوت ينتظر حدوث الحدث، مثل انتظار فتح الإعدادات.'
+            }
+        },
+        zh: {
+            createBot: "创建自动化机器人",
+            add: "添加",
+            currentCommands: "当前命令列表",
+            clearAll: "",
+            saveBot: "",
+            testBot: "测试机器人",
+            savedBots: "已保存的机器人",
+            helpMessages: {
+                click: '通过文本、ID、类或位置点击界面元素。',
+                sleep: '暂停机器人一段时间（毫秒）(1000 = 1 Sec)。',
+                scroll: '按选定方向滚动（上、下、左、右）。',
+                open: '通过包名打开应用程序（例如：com.android.settings）。',
+                navigate: '执行全局操作：主页、最近任务或返回。',
+                repeat: '重复一组命令指定次数。',
+                endrepeat: '结束之前开始的重复块。',
+                openlink: '在浏览器或应用中打开网页链接（可使用包名）。',
+                pasteit: '将文本粘贴到当前活动的文本框',
+                check: '找到切换/复选框元素并启用或禁用它',
+                stealth: '隐身模式开启，运行时用黑屏覆盖屏幕以保护隐私',
+                waitfor: '让机器人等待事件发生，例如等待设置打开。'
+            }
+        },
+        ru: {
+            createBot: "Создать автоматического бота",
+            add: "Добавить",
+            currentCommands: "Список текущих команд",
+            clearAll: "",
+            saveBot: "",
+            testBot: "Тестировать бота",
+            savedBots: "Сохраненные боты",
+            helpMessages: {
+                click: 'Кликнуть по элементу интерфейса по тексту, ID, классу или расположению.',
+                sleep: 'Приостановить бота на указанное количество миллисекунд (1000 = 1 Sec).',
+                scroll: 'Прокрутка в выбранном направлении (вверх, вниз, влево, вправо).',
+                open: 'Открыть приложение по имени пакета (например, com.android.settings).',
+                navigate: 'Выполнить глобальное действие: Домой, Недавние, Назад.',
+                repeat: 'Повторить блок команд определенное количество раз.',
+                endrepeat: 'Завершает ранее начатый блок повторений.',
+                openlink: 'Открыть веб-ссылку в браузере или приложении, используя имя пакета.',
+                pasteit: 'Вставить текст в текущее активное текстовое поле',
+                check: 'Найдите элемент переключателя/флажка и включите или отключите его',
+                stealth: 'Режим скрытности включён, во время работы закройте экран чёрным фоном для приватности.',
+                waitfor: 'Заставьте бота ждать, пока произойдёт событие, например, открыть настройки.'
+            }
+        },
+        tr: {
+            createBot: "Otomasyon Botu Oluştur",
+            add: "Ekle",
+            currentCommands: "Mevcut Komut Listesi",
+            clearAll: "",
+            saveBot: "",
+            testBot: "Botu Test Et",
+            savedBots: "Kaydedilmiş Botlar",
+            helpMessages: {
+                click: 'Metin, ID, sınıf veya konuma göre bir öğeye tıklayın.',
+                sleep: 'Botu belirtilen milisaniye kadar duraklatın (1000 = 1 Sec).',
+                scroll: 'Seçilen yönde kaydır (Yukarı, Aşağı, Sol, Sağ).',
+                open: 'Paket adına göre uygulama aç (örn: com.android.settings).',
+                navigate: 'Genel işlem yap: Ana Ekran, Son Kullanılanlar veya Geri.',
+                repeat: 'Bir komut bloğunu belirli sayıda tekrarla.',
+                endrepeat: 'Önceden başlatılmış tekrarlama bloğunu bitirir.',
+                openlink: 'Bağlantıyı tarayıcıda veya uygulamada aç (paket adı ile).',
+                pasteit: 'Metni mevcut etkin metin kutusuna yapıştır',
+                check: 'Anahtar/kutucuk öğesini bulun ve etkinleştirin veya devre dışı bırakın',
+                stealth: 'Gizlilik için çalışırken ekranı siyah ekranla kapat, Gizlilik modu AÇIK.',
+                waitfor: 'Botun bir olayın gerçekleşmesini beklemesini sağla, örneğin ayarların açılmasını bekle.'
+            }
+        },
+        es: {
+            createBot: "Crear bot de automatización",
+            add: "Agregar",
+            currentCommands: "Lista de comandos actual",
+            clearAll: "",
+            saveBot: "",
+            testBot: "Probar bot",
+            savedBots: "Bots guardados",
+            helpMessages: {
+                click: 'Haz clic en un elemento de la interfaz por texto, ID, clase o ubicación.',
+                sleep: 'Pausa el bot durante una cantidad de milisegundos (1000 = 1 Sec).',
+                scroll: 'Desplázate en la dirección seleccionada (arriba, abajo, izquierda, derecha).',
+                open: 'Abre una aplicación por su nombre de paquete (ej. com.android.settings).',
+                navigate: 'Realiza una acción global: Inicio, Recientes o Atrás.',
+                repeat: 'Repite un bloque de comandos un número específico de veces.',
+                endrepeat: 'Finaliza un bloque de repetición iniciado previamente.',
+                openlink: 'Abre un enlace web en el navegador o en la app usando un nombre de paquete.',
+                pasteit: 'Pegar el texto en el cuadro de texto activo actual',
+                check: 'Encuentra el elemento de interruptor/casilla de verificación y actívalo o desactívalo',
+                stealth: 'Modo sigiloso ACTIVADO, cubre la pantalla con una pantalla negra mientras se ejecuta para mayor privacidad.',
+                waitfor: 'Haz que el bot espere a que ocurra un evento, como esperar a que se abran los ajustes.'
+            }
+        },
+        pt: {
+            createBot: "Criar bot de automação",
+            add: "Adicionar",
+            currentCommands: "Lista de comandos atual",
+            clearAll: "",
+            saveBot: "",
+            testBot: "Testar bot",
+            savedBots: "Bots salvos",
+            helpMessages: {
+                click: 'Clique em um elemento da interface por texto, ID, classe ou localização.',
+                sleep: 'Pause o bot por um número de milissegundos (1000 = 1 Sec).',
+                scroll: 'Role na direção selecionada (Cima, Baixo, Esquerda, Direita).',
+                open: 'Abra um aplicativo pelo nome do pacote (ex: com.android.settings).',
+                navigate: 'Realize uma ação global: Início, Recentes ou Voltar.',
+                repeat: 'Repita um bloco de comandos um número específico de vezes.',
+                endrepeat: 'Encerra um bloco de repetição iniciado anteriormente.',
+                openlink: 'Abra um link da web no navegador ou no aplicativo usando um nome de pacote.',
+                pasteit: 'Colar o texto na caixa de texto ativa atual',
+                check: 'Encontre o elemento de alternância/caixa de seleção e ative ou desative-o',
+                stealth: 'Modo furtivo ATIVADO, cubra a tela com uma tela preta durante a execução para privacidade.',
+                waitfor: 'Faça o bot esperar que um evento aconteça, como esperar a abertura das configurações.'
+            }
+        }
+    };
+
+    function applyTranslations() {
+        let lang = (document.documentElement.lang || 'en').toLowerCase();
+        if (!translations[lang]) lang = lang.split('-')[0];
+        if (!translations[lang]) lang = 'en';
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            const val = translations[lang] && translations[lang][key];
+            if (!val) return;
+
+            // If a target attribute is given, translate that attribute (e.g., placeholder, title)
+            const attr = el.getAttribute('data-i18n-attr');
+            if (attr) {
+                el.setAttribute(attr, val);
+                return;
+            }
+
+            // Otherwise, replace only the first direct TEXT_NODE (preserves <i>, <span>, etc.)
+            replaceElementTextPreservingChildren(el, val);
+        });
+    }
+</script>
+<!-- --------------END TRANSLATE -->
+<!-- --------------engine -->
+<script>
+  function myCustomPrompt(options) {
+    return new Promise(resolve => {
+      const {
+        title = 'Enter value',
+        placeholder = '',
+        defaultValue = '',
+        type = 'prompt' // 'prompt' or 'confirm'
+      } = options || {};
+
+      const backdrop = document.getElementById('myPromptBackdrop');
+      const titleEl = document.getElementById('myPromptTitle');
+      const inputEl = document.getElementById('myPromptInput');
+      const okBtn = document.getElementById('myPromptOk');
+      const cancelBtn = document.getElementById('myPromptCancel');
+
+      titleEl.textContent = title;
+      if (type === 'prompt') {
+        inputEl.style.display = '';
+        inputEl.placeholder = placeholder;
+        inputEl.value = defaultValue;
+      } else {
+        inputEl.style.display = 'none';
+      }
+
+      function close(result) {
+        backdrop.classList.remove('show');
+        okBtn.removeEventListener('click', onOk);
+        cancelBtn.removeEventListener('click', onCancel);
+        resolve(result);
+      }
+      function onOk() {
+        if (type === 'prompt') {
+          close(inputEl.value.trim() || null);
+        } else {
+          close(true);
+        }
+      }
+      function onCancel() {
+        if (type === 'prompt') {
+          close(null);
+        } else {
+          close(false);
+        }
+      }
+
+      okBtn.addEventListener('click', onOk);
+      cancelBtn.addEventListener('click', onCancel);
+
+      backdrop.classList.add('show');
+      if (type === 'prompt') inputEl.focus();
+    });
+  }
+
+  function replaceElementTextPreservingChildren(el, text) {
+    const textNodes = Array.from(el.childNodes).filter(n => n.nodeType === Node.TEXT_NODE);
+    if (textNodes.length) {
+      const hadLeadingSpace = /^\s/.test(textNodes[0].nodeValue || '');
+      textNodes[0].nodeValue = (hadLeadingSpace ? ' ' : '') + text;
+    } else {
+      // keep a space before text if last child is an icon
+      const needsSpace = el.lastChild && el.lastChild.nodeType === Node.ELEMENT_NODE;
+      el.appendChild(document.createTextNode((needsSpace ? ' ' : '') + text));
+    }
+  }
+
+
+
+  const output = document.getElementById('commandList');
+  const inputs = document.getElementById('dynamicInputs');
+  const savedBotList = document.getElementById('savedBotList');
+  const helpBox = document.getElementById('helpBox');
+  let commands = [];
+
+
+
+  function updateInputs() {
+    const action = document.getElementById('actionSelect').value;
+    let lang = (document.documentElement.lang || 'en').toLowerCase();
+    let targetlang = translations[lang] || translations['en'];
+    helpBox.textContent = targetlang.helpMessages[action] || '';
+    let html = '';
+    switch (action) {
+      case 'click':
+        html = `<select id="clickBy">
+                    <option value="T">By Text</option>
+                    <option value="I">By ID</option>
+                    <option value="C">By Class</option>
+                    <option value="L">By Location</option>
+                  </select>
+                  <input type="text" id="clickValue" placeholder="Value">`;
+        break;
+      case 'sleep':
+        html = `<input type="number" id="sleepTime" placeholder="Milliseconds">`;
+        break;
+      case 'scroll':
+        html = `<select id="scrollDir">
+                    <option value="U">Up</option>
+                    <option value="D">Down</option>
+                    <option value="L">Left</option>
+                    <option value="R">Right</option>
+                  </select>`;
+        break;
+      case 'open':
+        html = `<input type="text" id="packageName" placeholder="App Package Name">`;
+        break;
+      case 'navigate':
+        html = `<select id="navDir">
+                    <option value="H">Home</option>
+                    <option value="R">Recents</option>
+                    <option value="B">Back</option>
+                  </select>`;
+        break;
+      case 'repeat':
+        html = `<input type="number" id="repeatCount" placeholder="Times to repeat">`;
+        break;
+      case 'endrepeat':
+        html = '<span>No input required.</span>';
+        break;
+      case 'openlink':
+        html = `<input type="text" id="linkUrl" placeholder="https://example.com">
+                  <select id="linkMode">
+                    <option value="browser">Open in Browser</option>
+                    <option value="app">Open in App</option>
+                  </select>
+                  <input type="text" id="linkPackage" placeholder="App Package (optional)" style="display:none;">`;
+        break;
+
+      case 'check':
+        html = `<select id="checkMode">
+                <option value="allon">All ON</option>
+                <option value="alloff">All OFF</option>
+                <option value="custom">Custom…</option>
+              </select>
+
+              <input type="text" id="checkCustomTarget"
+                     placeholder="ID or Class"
+                     style="display:none; width:260px; margin-left:8px;">
+
+              <select id="checkCustomDesired" style="display:none; margin-left:6px;">
+                <option value="on" selected>on</option>
+                <option value="off">off</option>
+                <option value="toggle">toggle</option>
+              </select>`;
+        break;
+      case 'pasteit':
+        html = `<input type="text" id="pasttext" placeholder="...">`;
+        break;
+      case 'stealth':
+        html = `<select id="stealthmod">
+                <option value="on">ON</option>
+                <option value="off">OFF</option>
+              </select>`;
+        break;
+      case 'waitfor':
+        html = `<select id="waitit">
+                    <option value="Tx">Text</option>
+                    <option value="Ap">App</option>
+                  </select>
+                  <input type="text" id="waitvalue" placeholder="Value">`;
+        break;
+
+    }
+    inputs.innerHTML = html;
+    if (action === 'openlink') {
+      const modeSelect = document.getElementById('linkMode');
+      modeSelect.addEventListener('change', () => {
+        document.getElementById('linkPackage').style.display = modeSelect.value === 'app' ? 'inline-block' : 'none';
+      });
+    }
+    if (action === 'waitfor') {
+      const modeSelect = document.getElementById('waitit');
+      modeSelect.addEventListener('change', () => {
+        if (modeSelect.value === 'Tx') {
+          document.getElementById("waitvalue").placeholder = 'value';
+        }else if (modeSelect.value === 'Ap'){
+          document.getElementById("waitvalue").placeholder = 'com.app.test';
+        }
+      });
+    }
+    if (action === 'check') {
+      const mode = document.getElementById('checkMode');
+      const target = document.getElementById('checkCustomTarget');
+      const desired = document.getElementById('checkCustomDesired');
+
+      const sync = () => {
+        const show = mode.value === 'custom';
+        target.style.display = show ? 'inline-block' : 'none';
+        desired.style.display = show ? 'inline-block' : 'none';
+      };
+      mode.addEventListener('change', sync);
+      sync(); // init
+    }
+  }
+  function buildCheckArgumentFromUI() {
+    const modeEl = document.getElementById('checkMode');
+    if (!modeEl) return '';
+
+    const mode = modeEl.value;
+    if (mode === 'allon') return 'allon';
+    if (mode === 'alloff') return 'alloff';
+
+    // custom
+    const raw = (document.getElementById('checkCustomTarget').value || '').trim();
+    const state = document.getElementById('checkCustomDesired').value; // on | off | toggle
+
+    // Decide head + value based on the user's input
+    // Accept: "id=…", "class=…", plain class (android.widget.Switch), or "Class:on"
+    let head, value;
+    if (/^id\s*=/.test(raw)) {
+      head = 'id';
+      value = raw; // keep "id=" as part of arg2
+    } else if (/^class\s*=/.test(raw)) {
+      head = 'class';
+      value = raw.replace(/^class\s*=\s*/i, ''); // arg2 should be just the class name
+    } else if (raw.includes('.') || raw.match(/^[A-Z]\w+(\.|$)/)) {
+      head = 'class';
+      value = raw; // allow "android.widget.Switch" or "android.widget.Switch:on"
+    } else {
+      // fallback: treat as id resource without prefix
+      head = 'id';
+      value = raw;
+    }
+
+    // Build final: third arg only if not "toggle" (toggle => omit arg3)
+    return state === 'toggle'
+      ? `${head}<ARG>${value}`
+      : `${head}<ARG>${value}<ARG>${state}`;
+  }
+  function addCommand() {
+    const action = document.getElementById('actionSelect').value;
+    let argument = '';
+    switch (action) {
+      case 'click':
+        const type = document.getElementById('clickBy').value;
+        const value = document.getElementById('clickValue').value;
+        if (!value) return alertvb('Click value required');
+        argument = `${type}<ARG>${value}`;
+        break;
+      case 'sleep':
+        argument = document.getElementById('sleepTime').value;
+        if (!argument) return alertvb('Sleep time required');
+        break;
+      case 'scroll':
+        argument = document.getElementById('scrollDir').value;
+        break;
+      case 'open':
+        argument = document.getElementById('packageName').value;
+        if (!argument) return alertvb('App package name required');
+        break;
+      case 'navigate':
+        argument = document.getElementById('navDir').value;
+        break;
+      case 'repeat':
+        argument = document.getElementById('repeatCount').value;
+        if (!argument) return alertvb('Repeat count required');
+        break;
+      case 'endrepeat':
+        argument = '';
+        break;
+      case 'openlink':
+        const url = document.getElementById('linkUrl').value;
+        const mode = document.getElementById('linkMode').value;
+        const pkg = document.getElementById('linkPackage').value;
+        if (!url) return alertvb('Link URL required');
+        argument = `${url}<ARG>${mode}<ARG>${pkg}`;
+        break;
+      case 'check':
+        argument = buildCheckArgumentFromUI();
+        break;
+      case 'pasteit':
+        argument = document.getElementById('pasttext').value;
+        if (!argument) return alertvb('Text required');
+        break;
+      case 'stealth':
+        argument = document.getElementById('stealthmod').value;
+        if (!argument) return alertvb('Select mod fist');
+        break;
+      case 'waitfor':
+        const Waittype = document.getElementById('waitit').value;
+        const waitvlue = document.getElementById('waitvalue').value;
+        if (!waitvlue) return alertvb('Wait value required');
+        argument = `${Waittype}<ARG>${waitvlue}`;
+        break;
+    }
+    commands.push(`${action}<S>${argument}`);
+    renderCommands();
+  }
+
+  function renderCommands() {
+    output.innerHTML = '';
+    commands.forEach((c, i) => {
+      const [action, arg] = c.split('<S>');
+      const li = document.createElement('li');
+      li.dataset.command = c;
+      li.innerHTML = `<div><i class="fas fa-grip-lines command-drag"></i> ${i + 1}. ${formatCommand(action, arg)}</div> <div><button onclick="cloneCommand(${i})"><i class="fas fa-copy"></i></button> <button onclick="removeCommand(${i})"><i class='fas fa-times'></i></button></div>`;
+      output.appendChild(li);
+    });
+  }
+
+  function removeCommand(index) {
+    commands.splice(index, 1);
+    renderCommands();
+  }
+
+  function formatCommand(action, arg) {
+    switch (action) {
+      case 'click': {
+        const [type, value] = arg.split('<ARG>');
+        const map = { T: 'Text', I: 'ID', C: 'Class', L: 'Location' };
+        return `Click by ${map[type]}: ${value}`;
+      }
+      case 'sleep': return `Wait for ${arg} ms`;
+      case 'scroll': return `Scroll ${arg}`;
+      case 'open': return `Open app: ${arg}`;
+      case 'navigate': return `Navigate: ${{ H: 'Home', R: 'Recents', B: 'Back' }[arg]}`;
+      case 'repeat': return `Repeat ${arg} time(s)`;
+      case 'endrepeat': return `End repeat block`;
+      case 'openlink': {
+        const [url, mode, pkg] = arg.split('<ARG>');
+        return `Open link ${url} in ${mode}${pkg ? ' (pkg: ' + pkg + ')' : ''}`;
+      }
+      case 'pasteit': return `Paste: ${arg}`;
+      case 'stealth': return `Stealth: ${arg}`;
+      case 'waitfor': return `Wait: ${arg.substring(2)}`;
+      default: return `${action} ${arg}`;
+    }
+  }
+
+  async function clearCommands() {
+    const ok = await myCustomPrompt({
+      type: 'confirm',
+      title: 'Clear all commands?'
+    });
+    if (ok) {
+      commands = [];
+      renderCommands();
+    }
+  }
+
+  async function saveBotScript() {
+    if (commands.length === 0) return alertvb('Bot is empty. Add commands first.');
+    const name = await myCustomPrompt({
+      type: 'prompt',
+      title: 'Name for this bot:',
+      placeholder: 'Bot name'
+    });
+    if (!name) return;
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+    saved[name] = commands;
+    localStorage.setItem('savedBots', JSON.stringify(saved));
+    renderSavedBots();
+  }
+
+
+
+  function renderSavedBots() {
+    savedBotList.innerHTML = '';
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+    for (const name in saved) {
+      const entry = document.createElement('div');
+      entry.className = 'bot-entry';
+      entry.innerHTML = `
+          <div class="bot-info">
+            <i class="fas fa-robot"></i>
+            <strong>${name}</strong>
+          </div>
+          <div class="bot-actions">
+            <button onclick="copyBot('${name}')" title="Copy"><i class="fas fa-copy"></i></button>
+            <button onclick="loadBot('${name}')"><i class="fas fa-edit"></i></button>
+            <button onclick="deleteBot('${name}')"><i class="fas fa-trash-alt"></i></button>
+            <button onclick="executeBot('${name}')"><i class="fas fa-play"></i></button>
+
+          </div>`;
+      savedBotList.appendChild(entry);
+    }
+  }
+  function copyToClipboard(str) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(str);
+    }
+    // Fallback for older envs
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      return Promise.resolve();
+    } catch (e) {
+      return Promise.reject(e);
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  async function copyBot(name) {
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+    const cmds = saved[name] || [];
+    const payload = `${name}<BTBOT>${cmds.join('<L>')}`;
+    try {
+      await copyToClipboard(payload);
+      await alertvb(`Copied "${name}" to clipboard.`);
+    } catch (e) {
+      await alertvb('Copy failed.');
+    }
+  }
+
+  async function importBot() {
+    const text = await myCustomPrompt({
+      type: 'prompt',
+      title: 'Paste bot string:',
+      placeholder: 'NAME<BTBOT>cmd1<S>arg<L>cmd2<S>arg…'
+    });
+    if (!text) return;
+
+    const parts = text.split('<BTBOT>');
+    if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) {
+      return alertvb('Invalid format. Expected: NAME<BTBOT>COMMANDS');
+    }
+
+    const name = parts[0].trim();
+    const cmds = parts[1].split('<L>').filter(s => s && s.includes('<S>'));
+
+    if (cmds.length === 0) return alertvb('No commands found.');
+
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+    if (saved[name]) {
+      const overwrite = await myCustomPrompt({
+        type: 'confirm',
+        title: `A bot named "${name}" exists. Overwrite?`
+      });
+      if (!overwrite) return;
+    }
+
+    saved[name] = cmds;
+    localStorage.setItem('savedBots', JSON.stringify(saved));
+    renderSavedBots();
+    await alertvb(`Imported "${name}" with ${cmds.length} command(s).`);
+  }
+
+  function loadBot(name) {
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+    commands = saved[name] || [];
+    renderCommands();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteBot(name) {
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+    delete saved[name];
+    localStorage.setItem('savedBots', JSON.stringify(saved));
+    renderSavedBots();
+  }
+
+  async function executeBot(name) {
+    const saved = JSON.parse(localStorage.getItem('savedBots') || '{}');
+
+    commands = saved[name] || [];
+
+    var joinedcommand = commands.join("<L>");
+    console.log("🚀 ~ executeBot ~ commands:", joinedcommand)
+    await Bridge().RunCommand(name, joinedcommand);
+  }
+  function cloneCommand(i) {
+    commands.splice(i + 1, 0, commands[i]);
+    renderCommands();
+  }
+
+
+  async function alertvb(params) {
+    await Bridge().Alerter(params);
+  }
+
+  function Bridge() {
+    return window.chrome.webview.hostObjects.sync.mybridge;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+
+    updateInputs();
+    renderSavedBots();
+    Sortable.create(output, {
+      handle: '.command-drag',
+      animation: 150,
+      onEnd: () => {
+        const newOrder = [];
+
+        output.querySelectorAll('li').forEach(li => {
+
+          newOrder.push(li.dataset.command);
+          console.log("🚀 ~ newOrder:", newOrder)
+        });
+        commands = newOrder;
+        console.log("🚀 ~ commands:", commands)
+        renderCommands();
+      }
+    });
+    applyTranslations();
+  });
+
+
+</script>
+
+
+</html>

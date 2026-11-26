@@ -1,0 +1,47 @@
+
+--- Exception Log Start ---
+Message: An error occurred creating the form. See Exception.InnerException for details.  The error is: Could not load file or assembly 'DrakeUI.Framework, Version=1.3.5.0, Culture=neutral, PublicKeyToken=32bd1f5d97424e1c' or one of its dependencies. The system cannot find the file specified.
+Source: BTMob
+Timestamp: 2026-05-23 07:09:56
+TargetSite: Create__Instance__
+StackTrace: 
+   at BTMOB.My.MyProject.MyForms.Create__Instance__[T](T Instance)
+   at BTMOB.My.MyProject.MyForms.get_Form1()
+   at BTMOB.My.MyApplication.OnCreateMainForm()
+   at Microsoft.VisualBasic.ApplicationServices.WindowsFormsApplicationBase.OnRun()
+   at Microsoft.VisualBasic.ApplicationServices.WindowsFormsApplicationBase.DoApplicationModel()
+BaseException: [2026/05/23 07:09:56]
+ERROR:
+
+
+
+Message:
+An error occurred creating the form. See Exception.InnerException for details.  The error is: Could not load file or assembly 'DrakeUI.Framework, Version=1.3.5.0, Culture=neutral, PublicKeyToken=32bd1f5d97424e1c' or one of its dependencies. The system cannot find the file specified.
+
+
+
+StackTrace:
+   at BTMOB.My.MyProject.MyForms.Create__Instance__[T](T Instance)
+   at BTMOB.My.MyProject.MyForms.get_Form1()
+   at BTMOB.My.MyApplication.OnCreateMainForm()
+   at Microsoft.VisualBasic.ApplicationServices.WindowsFormsApplicationBase.OnRun()
+   at Microsoft.VisualBasic.ApplicationServices.WindowsFormsApplicationBase.DoApplicationModel()
+
+
+
+InnerException Message:
+Could not load file or assembly 'DrakeUI.Framework, Version=1.3.5.0, Culture=neutral, PublicKeyToken=32bd1f5d97424e1c' or one of its dependencies. The system cannot find the file specified.
+
+
+
+InnerException StackTrace:
+   at BTMOB.Form1..ctor()
+
+
+
+Data:
+None
+
+InnerException: Could not load file or assembly 'DrakeUI.Framework, Version=1.3.5.0, Culture=neutral, PublicKeyToken=32bd1f5d97424e1c' or one of its dependencies. The system cannot find the file specified.
+--- Exception Log End ---
+

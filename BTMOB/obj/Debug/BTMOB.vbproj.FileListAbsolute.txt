@@ -1,0 +1,348 @@
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.vbproj.AssemblyReference.cache
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.vbproj.ResolveComReference.cache
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.remotetool.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.basestyle.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.blockstyle.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.BTBroadcast.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.btNotes.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.callforwarding.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Clientsupdater.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.downloader.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.jectormaker.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.loader.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.myinputs.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.MyMsgBox.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.phonecaller.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Redirector.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.SMSmaker.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ttsform.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.updatewindow.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.uploader.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.vidplayer.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.AndroidViewer.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.apkinstaller.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ApkMaker.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.BTApps.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Form1.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ijectionlab.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.settingsfrm.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.SplashForm.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Resources.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.AppsManager.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Blocker.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.BotsManager.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.CameraMonitor.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Chat.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Clipboard.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ContactsManager.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ddosattacker.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.filesmanager.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.injections.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.LiveKeylogger.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.LocationMap.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.lockscreen.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.MicMonitor.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.minersmanager.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.profile.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ScreenMonitor.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.ScreenReader.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.SmsManager.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.terminal.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.Tracker.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.WebBrowser.resources
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.vbproj.GenerateResource.cache
+C:\Users\Administrator\Downloads\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB_V4 Complete Files\BTMOB 4v scr\BTMOBRAT_v4\BTMOB\obj\Debug\BTMOB.vbproj.CoreCompileInputs.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\runtimes\win-x86\native\WebView2Loader.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\runtimes\win-x64\native\WebView2Loader.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\runtimes\win-arm64\native\WebView2Loader.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\BTMob.exe.config
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\BTMob.exe
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\BTMob.pdb
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\BTMob.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Magick.NET-Q8-AnyCPU.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Web.WebView2.Core.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Web.WebView2.WinForms.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Web.WebView2.Wpf.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Newtonsoft.Json.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\ObjectListView.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\SuperSocket.ClientEngine.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Buffers.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.IO.Pipelines.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Memory.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.ValueTuple.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\WebSocket4Net.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Magick.NET-Q8-AnyCPU.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Web.WebView2.Core.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Web.WebView2.WinForms.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Microsoft.Web.WebView2.Wpf.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\Newtonsoft.Json.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\ObjectListView.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Buffers.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.IO.Pipelines.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Memory.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\bin\Debug\System.ValueTuple.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.vbproj.AssemblyReference.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\Interop.WMPLib.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.vbproj.ResolveComReference.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.remotetool.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.basestyle.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.blockstyle.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.BTBroadcast.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.btNotes.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.callforwarding.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Clientsupdater.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.downloader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.jectormaker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.loader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.myinputs.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.MyMsgBox.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.phonecaller.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Redirector.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.SMSmaker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ttsform.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.updatewindow.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.uploader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.vidplayer.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.AndroidViewer.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.apkinstaller.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ApkMaker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.BTApps.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Form1.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ijectionlab.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.settingsfrm.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.SplashForm.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Resources.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.AppsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Blocker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.BotsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.CameraMonitor.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Chat.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Clipboard.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ContactsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ddosattacker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.filesmanager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.injections.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.LiveKeylogger.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.LocationMap.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.lockscreen.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.MicMonitor.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.minersmanager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.profile.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ScreenMonitor.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.ScreenReader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.SmsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.terminal.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.Tracker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMOB.WebBrowser.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.vbproj.GenerateResource.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.vbproj.CoreCompileInputs.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.vbproj.Up2Date
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.exe
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOBRAT_v4.5.4\BTMOB\obj\Debug\BTMob.pdb
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\runtimes\win-x86\native\WebView2Loader.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\runtimes\win-x64\native\WebView2Loader.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\runtimes\win-arm64\native\WebView2Loader.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\BTMob.exe.config
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\BTMob.exe
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\BTMob.pdb
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\BTMob.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Magick.NET-Q8-AnyCPU.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Web.WebView2.Core.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Web.WebView2.WinForms.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Web.WebView2.Wpf.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Newtonsoft.Json.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\ObjectListView.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\SuperSocket.ClientEngine.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Buffers.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.IO.Pipelines.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Memory.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.ValueTuple.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\WebSocket4Net.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Magick.NET-Q8-AnyCPU.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Web.WebView2.Core.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Web.WebView2.WinForms.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Microsoft.Web.WebView2.Wpf.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\Newtonsoft.Json.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\ObjectListView.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Buffers.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.IO.Pipelines.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Memory.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\bin\Debug\System.ValueTuple.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.vbproj.AssemblyReference.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\Interop.WMPLib.dll
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.vbproj.ResolveComReference.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.remotetool.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.basestyle.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.blockstyle.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.BTBroadcast.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.btNotes.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.callforwarding.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Clientsupdater.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.downloader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.jectormaker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.loader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.myinputs.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.MyMsgBox.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.phonecaller.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Redirector.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.SMSmaker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ttsform.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.updatewindow.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.uploader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.vidplayer.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.AndroidViewer.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.apkinstaller.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ApkMaker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.BTApps.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Form1.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ijectionlab.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.settingsfrm.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.SplashForm.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Resources.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.AppsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Blocker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.BotsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.CameraMonitor.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Chat.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Clipboard.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ContactsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ddosattacker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.filesmanager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.injections.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.LiveKeylogger.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.LocationMap.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.lockscreen.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.MicMonitor.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.minersmanager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.profile.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ScreenMonitor.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.ScreenReader.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.SmsManager.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.terminal.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.Tracker.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.WebBrowser.resources
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.vbproj.GenerateResource.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.vbproj.CoreCompileInputs.cache
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMOB.vbproj.Up2Date
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMob.exe
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMob.xml
+C:\Users\knx\Downloads\BTMOB 4.5 (1)\BTMOB 4.5.4 scr\BTMOB CRIACAO DE APK FACIL\BTMOB\obj\Debug\BTMob.pdb
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\runtimes\win-x86\native\WebView2Loader.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\runtimes\win-x64\native\WebView2Loader.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\runtimes\win-arm64\native\WebView2Loader.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\BTMob.exe.config
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\BTMob.exe
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\BTMob.pdb
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\BTMob.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Magick.NET-Q8-AnyCPU.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Web.WebView2.Core.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Web.WebView2.WinForms.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Web.WebView2.Wpf.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Newtonsoft.Json.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\ObjectListView.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\SuperSocket.ClientEngine.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Buffers.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.IO.Pipelines.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Memory.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Numerics.Vectors.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Text.Encodings.Web.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.ValueTuple.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\WebSocket4Net.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Magick.NET-Q8-AnyCPU.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Web.WebView2.Core.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Web.WebView2.WinForms.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Microsoft.Web.WebView2.Wpf.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\Newtonsoft.Json.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\ObjectListView.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Buffers.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.IO.Pipelines.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Memory.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Numerics.Vectors.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Text.Encodings.Web.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\bin\Debug\System.ValueTuple.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.vbproj.AssemblyReference.cache
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\Interop.WMPLib.dll
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.vbproj.ResolveComReference.cache
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.remotetool.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.basestyle.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.blockstyle.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.BTBroadcast.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.btNotes.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.callforwarding.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Clientsupdater.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.downloader.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.jectormaker.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.loader.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.myinputs.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.MyMsgBox.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.phonecaller.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Redirector.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.SMSmaker.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ttsform.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.updatewindow.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.uploader.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.vidplayer.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.AndroidViewer.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.apkinstaller.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ApkMaker.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.BTApps.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Form1.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ijectionlab.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.settingsfrm.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.SplashForm.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Resources.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.AppsManager.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Blocker.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.BotsManager.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.CameraMonitor.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Chat.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Clipboard.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ContactsManager.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ddosattacker.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.filesmanager.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.injections.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.LiveKeylogger.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.LocationMap.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.lockscreen.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.MicMonitor.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.minersmanager.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.profile.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ScreenMonitor.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.ScreenReader.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.SmsManager.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.terminal.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.Tracker.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.WebBrowser.resources
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.vbproj.GenerateResource.cache
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.vbproj.CoreCompileInputs.cache
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMOB.vbproj.Up2Date
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMob.exe
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMob.xml
+E:\Work\dhhhh\BTMOB 4.6.2\BTMOB\BTMOB\obj\Debug\BTMob.pdb

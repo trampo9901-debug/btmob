@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 
+PLANTILLA de Obfuscar
+ -->
+<Obfuscator>
+	<!-- CAMBIA RUTA donde están tus ensablados -->
+	<Var name="InPath" value="bin\Debug" />
+	<!-- CAMBIA RUTA donde quieres meter los ofuscados resultantes -->
+	<Var name="OutPath" value="bin\Debug\Ofuscados" />
+	<Var name="RenameProperties" value="true" />
+	<Var name="RenameEvents" value="true" />
+	<Var name="RenameFields" value="true" />
+	<Var name="KeepPublicApi" value="true" />
+	<Var name="HidePrivateApi" value="false" />
+	<Var name="UseUnicodeNames" value="false" />
+	<Var name="UseKoreanNames" value="false" />
+	<Var name="HideStrings" value="false" />
+	<Var name="OptimizeMethods" value="false" />
+	<Var name="SuppressIldasm" value="false" />
+	<Module file="$(InPath)\BTMob.exe" />
+ </Obfuscator>

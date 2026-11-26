@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="[LNG]">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miner Manager</title>
+
+    <style>
+        :root {
+            --bg: #060a0f;
+            --panel: #0e1621;
+            --muted: #91a3b6;
+            --text: #e6edf3;
+            --accent: #02b075;
+            --accent-2: #26d8a7;
+            --danger: #e21014;
+            --border: #1a2533;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 5px;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        .wrap {
+            background: transparent;
+            padding: 5px;
+            border-radius: var(--radius);
+        }
+
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--accent), var(--accent-2));
+            border-radius: 8px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .leftside {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(from 220deg at 50% 50%, rgba(2, 176, 117, 0.25), rgba(38, 216, 167, 0.15), rgba(2, 176, 117, 0.25));
+            border: 1px solid rgba(7, 197, 133, 0.45);
+        }
+
+        .stats {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(7, 14, 26, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-label {
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--accent-2);
+        }
+
+        /* SECOND ROW */
+        .secondrow {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .server-switch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .server-pill {
+            position: relative;
+            padding: 6px 14px 6px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #0b1420;
+            color: var(--muted);
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.18s ease;
+            outline: none;
+        }
+
+            .server-pill::before {
+                content: "";
+                position: absolute;
+                left: 9px;
+                width: 8px;
+                height: 8px;
+                border-radius: 999px;
+                background: var(--pill-color, var(--accent-2));
+            }
+
+            .server-pill:hover {
+                color: var(--accent-2);
+                border-color: var(--accent-2);
+                box-shadow: 0 0 10px var(--accent-2);
+                background: #101a28;
+            }
+
+            .server-pill.active {
+                color: var(--accent-2);
+                border-color: var(--accent-2);
+                background: radial-gradient(circle at 0 0, rgba(38, 216, 167, 0.3), #0b1522);
+            }
+
+        /* BUTTONS */
+        .header-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 105px;
+            height: 50px;
+            font-size: 10.5px;
+            font-weight: bold;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+            .btn:hover {
+                color: var(--accent-2);
+                fill: var(--accent-2);
+                border-color: var(--accent-2);
+                box-shadow: 0 0 10px var(--accent-2);
+            }
+
+            .btn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+        /* THIRD ROW: miner config */
+        .thirdrow {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            box-sizing: border-box;
+        }
+
+        .engine-config {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .engine-config-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .engine-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            opacity: 0.9;
+            margin-left: 5px;
+        }
+
+        .engine-input {
+            padding: 6px 10px;
+            background: rgba(12, 18, 32, 0.96);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d5deea;
+            font-size: 0.82rem;
+            outline: none;
+            min-width: 180px;
+        }
+
+            .engine-input:focus {
+                border-color: var(--accent-2);
+                box-shadow: 0 0 0 1px rgba(38, 216, 167, 0.5), 0 0 20px rgba(38, 216, 167, 0.3);
+            }
+
+        .engine-select {
+            padding: 6px 28px 6px 10px;
+            background: rgba(12, 18, 32, 0.96);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d5deea;
+            font-size: 0.82rem;
+            outline: none;
+            min-width: 150px;
+            appearance: none;
+            position: relative;
+            background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
+            background-position: calc(100% - 14px) 50%, calc(100% - 10px) 50%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+
+        /* TABLE */
+        .log-table {
+            margin-top: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: linear-gradient(145deg, #0d1722 0%, #0a1119 100%);
+            max-height: 58vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .log-header,
+        .log-row {
+            display: grid;
+            /* checkbox+avatar | miner | worker | wallet | pool | hashrate | state | actions */
+            grid-template-columns: 40px 1.5fr 1.3fr 1.7fr 1.7fr 1.0fr 0.9fr 0.8fr;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+        }
+
+        .log-header {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: rgba(6, 10, 15, 0.98);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .log-body {
+            overflow-y: auto;
+        }
+
+        .log-row {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: default;
+            transition: 0.16s ease;
+        }
+
+            .log-row:last-child {
+                border-bottom: none;
+            }
+
+            .log-row:hover {
+                background: radial-gradient(circle at top left, rgba(38, 216, 167, 0.16), transparent 60%);
+            }
+
+        .log-select {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 50px;
+            justify-content: flex-start;
+        }
+
+        .log-header-check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            object-fit: cover;
+            background: #050814;
+        }
+
+        .miner-cell,
+        .worker-cell,
+        .wallet-cell,
+        .pool-cell,
+        .hashrate-cell,
+        .state-cell {
+            font-size: 0.78rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .miner-cell {
+            color: var(--accent-2);
+        }
+
+        .state-pill {
+            padding: 3px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.69rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        .state-running {
+            color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.8);
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .state-stopped {
+            color: #9ca3af;
+            border-color: rgba(156, 163, 175, 0.8);
+            background: rgba(31, 41, 55, 0.7);
+        }
+
+        .state-error {
+            color: #f97373;
+            border-color: rgba(248, 113, 113, 0.8);
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        .hashrate-pill {
+            border-color: rgba(37, 99, 235, 0.7);
+            background: rgba(37, 99, 235, 0.18);
+            color: #bfdbfe;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .action-cell {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .row-log-btn {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(8, 14, 24, 0.9);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+            .row-log-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .row-log-btn:hover {
+                border-color: var(--accent-2);
+                color: var(--accent-2);
+                box-shadow: 0 0 8px rgba(38, 216, 167, 0.4);
+            }
+
+        /* SMALL CHECKBOX */
+        .checkbox-sm {
+            width: 16px;
+            height: 16px;
+            appearance: none;
+            background: #050814;
+            border: 1px solid #273449;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+            display: grid;
+            place-items: center;
+        }
+
+            .checkbox-sm::before {
+                content: "";
+                width: 10px;
+                height: 10px;
+                border-radius: 3px;
+                transform: scale(0);
+                transition: transform 0.18s ease;
+                background: linear-gradient(135deg, #00ffb0, #08c983);
+                box-shadow: 0 0 8px rgba(0, 255, 176, 0.6);
+            }
+
+            .checkbox-sm:checked {
+                border-color: rgba(0, 255, 176, 0.9);
+                background: radial-gradient(circle at 0 0, rgba(0, 255, 189, 0.3), #041215);
+                box-shadow: 0 0 0 1px rgba(0, 255, 189, 0.55);
+                transform: translateY(-1px);
+            }
+
+                .checkbox-sm:checked::before {
+                    transform: scale(1);
+                }
+
+        /* LOG OVERLAY & PANEL */
+        .logs-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 15, 0.82);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+            .logs-overlay.active {
+                display: flex;
+            }
+
+        .logs-panel {
+            width: min(960px, 96vw);
+            max-height: 80vh;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: radial-gradient(circle at top left, rgba(38, 216, 167, 0.18), #050912);
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(15, 23, 42, 0.8);
+        }
+
+        .logs-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .logs-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .logs-title span {
+                font-weight: 500;
+                color: var(--accent-2);
+            }
+
+        .logs-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .logs-btn {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(8, 14, 24, 0.9);
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+            .logs-btn:hover {
+                border-color: var(--accent-2);
+                color: var(--accent-2);
+            }
+
+        .logs-close-btn {
+            border-radius: 999px;
+            border: 1px solid rgba(248, 113, 113, 0.6);
+            background: rgba(15, 23, 42, 0.96);
+            color: #fecaca;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+
+            .logs-close-btn:hover {
+                border-color: #f87171;
+                color: #fee2e2;
+                box-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+            }
+
+        .logs-body {
+            flex: 1;
+            overflow: auto;
+            background: rgba(3, 8, 18, 0.96);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-family: "JetBrains Mono", "Consolas", "SF Mono", monospace;
+            font-size: 0.72rem;
+            line-height: 1.4;
+            color: #c7d2fe;
+            white-space: pre-wrap;
+        }
+
+        .logs-empty {
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        @media (max-width: 900px) {
+
+            .log-header,
+            .log-row {
+                grid-template-columns: 40px 1.6fr 1.4fr 1.8fr 1.8fr 1.2fr 0.8fr;
+            }
+
+            .state-cell {
+                display: none;
+            }
+
+            .actions-header,
+            .action-cell {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                align-items: flex-start;
+            }
+
+            .secondrow {
+                align-items: flex-start;
+            }
+
+            .thirdrow {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .engine-input {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .engine-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body onselectstart="return false;" ondragstart="return false;" oncontextmenu="return false;">
+    <div class="wrap">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="leftside">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                         fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-coin-monero">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M15 11.414v4.586a1 1 0 0 0 1 1l4.66 .001a10 10 0 0 1 -17.32 0l4.66 -.001l.117 -.007a1 1 0 0 0 .883 -.993v-4.585l2.293 2.292l.094 .083a1 1 0 0 0 1.32 -.083l2.293 -2.293zm2 -8.074a10 10 0 0 1 4.54 11.66h-4.54v-6c0 -.89 -1.077 -1.337 -1.707 -.707l-3.293 3.292l-3.293 -3.292l-.084 -.076c-.637 -.514 -1.623 -.07 -1.623 .783v6h-4.54a9.991 9.991 0 0 1 -.46 -3l.005 -.324a10 10 0 0 1 14.995 -8.336z" />
+                    </svg>
+                </div>
+                <div class="title" data-t="title">Miner Manager</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-pill">
+                    <span class="stat-label" data-t="stat_total">Miners</span>
+                    <span class="stat-value" id="statTotal">0</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label" data-t="stat_active">Running</span>
+                    <span class="stat-value" id="statRunning">0</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label" data-t="stat_hashrate">Hashrate</span>
+                    <span class="stat-value" id="statHashrate">0 H/s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECOND ROW (group / pool pills + actions) -->
+        <div class="secondrow">
+            <div class="server-switch" id="groupSwitch">
+                <button class="server-pill active" data-group="all" style="--pill-color:#22c55e"
+                        data-t="all_groups">
+                    All
+                    Miners
+                </button>
+            </div>
+
+            <div class="header-buttons">
+                <button class="btn" id="btnStartSelected">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                         fill="currentColor">
+                        <path d="M320-216v-528l408 264-408 264Z" />
+                    </svg>
+                    <span data-t="btn_start_selected">Start</span>
+                </button>
+                <button class="btn" id="btnStopSelected">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                         fill="currentColor">
+                        <path d="M564-228v-504h168v504H564Zm-336 0v-504h168v504H228Z" />
+                    </svg>
+                    <span data-t="btn_stop_selected">Stop</span>
+                </button>
+                <button class="btn" id="btnShowLogs">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                         fill="currentColor">
+                        <path d="M192-144q-29.7 0-50.85-21.15Q120-186.3 120-216v-528q0-29.7 21.15-50.85Q162.3-816 192-816h432L840-600v384q0 29.7-21.15 50.85Q797.7-144 768-144H192Zm0-72h576v-312H600v-192H192v504Zm96-72h384v-72H288v72Zm0-120h384v-72H288v72Zm0-120h192v-72H288v72Zm-96 432v-528 192-72 72-192 528Z" />
+                    </svg>
+                    <span data-t="btn_logs_selected">Show Logs</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- THIRD ROW: miner config -->
+        <div class="thirdrow">
+            <div class="engine-config">
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_pool">Pool URL</div>
+                    <input id="poolInput" class="engine-input" data-t-placeholder="ph_pool"
+                           placeholder="pool.example.str:10128" />
+                </div>
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_wallet">Wallet Address</div>
+                    <input id="walletInput" class="engine-input" data-t-placeholder="ph_wallet"
+                           placeholder="Your wallet address" />
+                </div>
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_worker">Worker Name</div>
+                    <input id="workerInput" class="engine-input" data-t-placeholder="ph_worker" placeholder="rig-01" />
+                </div>
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_threads">Threads Count</div>
+                    <input id="threadsInput" type="number" min="1" class="engine-input" data-t-placeholder="ph_threads"
+                           placeholder="Auto" />
+                </div>
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_cpumax">CPU Max %</div>
+                    <input id="cpuMaxInput" type="number" min="1" max="100" class="engine-input"
+                           data-t-placeholder="ph_cpumax" placeholder="100" />
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MINERS TABLE -->
+        <div class="log-table">
+            <div class="log-header">
+                <div class="log-header-check">
+                    <input type="checkbox" id="selectAllCheckbox" class="checkbox-sm" />
+                </div>
+                <div data-t="th_miner">Miner</div>
+                <div data-t="th_worker">Worker</div>
+                <div data-t="th_wallet">Wallet</div>
+                <div data-t="th_pool">Pool</div>
+                <div data-t="th_hashrate">Hashrate</div>
+                <div data-t="th_state">State</div>
+                <div class="actions-header" data-t="th_actions">Logs</div>
+            </div>
+            <div class="log-body" id="minerBody"></div>
+        </div>
+
+        <!-- LOG OVERLAY -->
+        <div class="logs-overlay" id="logsOverlay">
+            <div class="logs-panel" id="logsPanel">
+                <div class="logs-header">
+                    <div class="logs-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px"
+                             fill="currentColor">
+                            <path d="M192-192q-29 0-50.5-21.5T120-264v-432q0-29 21.5-50.5T192-768h288l72 72h216q29 0 50.5 21.5T840-624v360q0 29-21.5 50.5T768-192H192Zm0-72h576v-360H528l-72-72H192v432Zm96-72h312v-72H288v72Zm0-120h240v-72H288v72Z" />
+                        </svg>
+                        <span id="logsTitle" data-t="logs_title">Logs: none selected</span>
+                    </div>
+                    <div class="logs-actions">
+                        <button class="logs-btn" id="btnClearLogs" data-t="logs_clear">Clear</button>
+                        <button class="logs-close-btn" id="btnCloseLogs">✕</button>
+                    </div>
+                </div>
+                <div class="logs-body" id="logsBody">
+                    <div class="logs-empty" data-t="logs_empty">
+                        Select a miner and click "Show Logs" to preview its
+                        hashing
+                        output here.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const LANG_TEXT = {
+            // Arabic
+            ar: {
+                title: "مدير التعدين",
+                all_groups: "كل أجهزة التعدين",
+                btn_start_selected: "بدء",
+                btn_stop_selected: "إيقاف",
+                btn_logs_selected: "عرض السجلات",
+                label_pool: "رابط مجمع التعدين",
+                label_wallet: "عنوان المحفظة",
+                label_worker: "اسم العامل",
+                label_algo: "الخوارزمية",
+                label_threads: "عدد الخيوط",
+                label_cpumax: "الحد الأقصى للمعالج %",
+                ph_pool: "stratum+tcp://pool.example.com:3333",
+                ph_wallet: "عنوان محفظتك",
+                ph_worker: "rig-01",
+                ph_threads: "تلقائي",
+                ph_cpumax: "100",
+                th_miner: "جهاز التعدين",
+                th_worker: "العامل",
+                th_wallet: "المحفظة",
+                th_pool: "المجمع",
+                th_hashrate: "قوة التجزئة",
+                th_state: "الحالة",
+                th_actions: "السجلات",
+                stat_total: "أجهزة التعدين",
+                stat_active: "قيد التشغيل",
+                stat_hashrate: "قوة التجزئة",
+                state_running: "قيد التشغيل",
+                state_stopped: "متوقف",
+                state_error: "خطأ",
+                logs_title: "السجلات: لم يتم اختيار شيء",
+                logs_empty: "اختر جهاز تعدين ثم اضغط \"عرض السجلات\" لمعاينة ناتج التعدين هنا.",
+                logs_clear: "مسح",
+                alert_select_one: "يرجى اختيار جهاز تعدين واحد على الأقل.",
+                alert_missing_cfg: "يرجى إدخال رابط مجمع التعدين، عنوان المحفظة واسم العامل."
+            },
+
+            // Chinese (Simplified)
+            zh: {
+                title: "矿机管理",
+                all_groups: "所有矿机",
+                btn_start_selected: "启动",
+                btn_stop_selected: "停止",
+                btn_logs_selected: "查看日志",
+                label_pool: "矿池地址",
+                label_wallet: "钱包地址",
+                label_worker: "矿工名称",
+                label_algo: "算法",
+                label_threads: "线程数量",
+                label_cpumax: "CPU 最大值 %",
+                ph_pool: "stratum+tcp://pool.example.com:3333",
+                ph_wallet: "你的钱包地址",
+                ph_worker: "rig-01",
+                ph_threads: "自动",
+                ph_cpumax: "100",
+                th_miner: "矿机",
+                th_worker: "矿工",
+                th_wallet: "钱包",
+                th_pool: "矿池",
+                th_hashrate: "算力",
+                th_state: "状态",
+                th_actions: "日志",
+                stat_total: "矿机",
+                stat_active: "运行中",
+                stat_hashrate: "算力",
+                state_running: "运行中",
+                state_stopped: "已停止",
+                state_error: "错误",
+                logs_title: "日志：未选择",
+                logs_empty: "选择一个矿机并点击“查看日志”以在此查看算力输出。",
+                logs_clear: "清空",
+                alert_select_one: "请至少选择一台矿机。",
+                alert_missing_cfg: "请输入矿池地址、钱包地址和矿工名称。"
+            },
+
+            // Turkish
+            tr: {
+                title: "Madenci Yöneticisi",
+                all_groups: "Tüm Madenciler",
+                btn_start_selected: "Başlat",
+                btn_stop_selected: "Durdur",
+                btn_logs_selected: "Logları Göster",
+                label_pool: "Havuz URL'si",
+                label_wallet: "Cüzdan Adresi",
+                label_worker: "Worker Adı",
+                label_algo: "Algoritma",
+                label_threads: "Thread Sayısı",
+                label_cpumax: "CPU Maks %",
+                ph_pool: "stratum+tcp://pool.example.com:3333",
+                ph_wallet: "Cüzdan adresiniz",
+                ph_worker: "rig-01",
+                ph_threads: "Otomatik",
+                ph_cpumax: "100",
+                th_miner: "Madenci",
+                th_worker: "Worker",
+                th_wallet: "Cüzdan",
+                th_pool: "Havuz",
+                th_hashrate: "Hash oranı",
+                th_state: "Durum",
+                th_actions: "Loglar",
+                stat_total: "Madenci",
+                stat_active: "Çalışıyor",
+                stat_hashrate: "Hash oranı",
+                state_running: "Çalışıyor",
+                state_stopped: "Durduruldu",
+                state_error: "Hata",
+                logs_title: "Loglar: seçilmedi",
+                logs_empty: "Bir madenci seçip \"Logları Göster\"e tıklayarak hash çıktısını burada görebilirsiniz.",
+                logs_clear: "Temizle",
+                alert_select_one: "Lütfen en az bir madenci seçin.",
+                alert_missing_cfg: "Lütfen Havuz URL'si, Cüzdan Adresi ve Worker Adını girin."
+            },
+
+            // Russian
+            ru: {
+                title: "Менеджер майнеров",
+                all_groups: "Все майнеры",
+                btn_start_selected: "Запустить",
+                btn_stop_selected: "Остановить",
+                btn_logs_selected: "Показать логи",
+                label_pool: "Адрес пула",
+                label_wallet: "Адрес кошелька",
+                label_worker: "Имя воркера",
+                label_algo: "Алгоритм",
+                label_threads: "Количество потоков",
+                label_cpumax: "Макс. загрузка CPU %",
+                ph_pool: "stratum+tcp://pool.example.com:3333",
+                ph_wallet: "Адрес вашего кошелька",
+                ph_worker: "rig-01",
+                ph_threads: "Авто",
+                ph_cpumax: "100",
+                th_miner: "Майнер",
+                th_worker: "Воркер",
+                th_wallet: "Кошелёк",
+                th_pool: "Пул",
+                th_hashrate: "Хешрейт",
+                th_state: "Статус",
+                th_actions: "Логи",
+                stat_total: "Майнеры",
+                stat_active: "Работает",
+                stat_hashrate: "Хешрейт",
+                state_running: "Работает",
+                state_stopped: "Остановлен",
+                state_error: "Ошибка",
+                logs_title: "Логи: не выбрано",
+                logs_empty: "Выберите майнер и нажмите «Показать логи», чтобы увидеть его вывод здесь.",
+                logs_clear: "Очистить",
+                alert_select_one: "Пожалуйста, выберите хотя бы один майнер.",
+                alert_missing_cfg: "Введите адрес пула, адрес кошелька и имя воркера."
+            },
+
+            // Portuguese
+            pt: {
+                title: "Gerenciador de Mineradores",
+                all_groups: "Todos os Mineradores",
+                btn_start_selected: "Iniciar",
+                btn_stop_selected: "Parar",
+                btn_logs_selected: "Mostrar Logs",
+                label_pool: "URL do Pool",
+                label_wallet: "Endereço da Carteira",
+                label_worker: "Nome do Worker",
+                label_algo: "Algoritmo",
+                label_threads: "Número de threads",
+                label_cpumax: "CPU Máx %",
+                ph_pool: "stratum+tcp://pool.example.com:3333",
+                ph_wallet: "Endereço da sua carteira",
+                ph_worker: "rig-01",
+                ph_threads: "Auto",
+                ph_cpumax: "100",
+                th_miner: "Minerador",
+                th_worker: "Worker",
+                th_wallet: "Carteira",
+                th_pool: "Pool",
+                th_hashrate: "Hashrate",
+                th_state: "Estado",
+                th_actions: "Logs",
+                stat_total: "Mineradores",
+                stat_active: "Em execução",
+                stat_hashrate: "Hashrate",
+                state_running: "Em execução",
+                state_stopped: "Parado",
+                state_error: "Erro",
+                logs_title: "Logs: nenhum selecionado",
+                logs_empty: "Selecione um minerador e clique em \"Mostrar Logs\" para ver a saída aqui.",
+                logs_clear: "Limpar",
+                alert_select_one: "Selecione pelo menos um minerador.",
+                alert_missing_cfg: "Insira a URL do Pool, o Endereço da Carteira e o Nome do Worker."
+            },
+
+            // Spanish
+            es: {
+                title: "Gestor de Mineros",
+                all_groups: "Todos los mineros",
+                btn_start_selected: "Iniciar",
+                btn_stop_selected: "Detener",
+                btn_logs_selected: "Mostrar registros",
+                label_pool: "URL del pool",
+                label_wallet: "Dirección de la cartera",
+                label_worker: "Nombre del trabajador",
+                label_algo: "Algoritmo",
+                label_threads: "Número de hilos",
+                label_cpumax: "CPU máx %",
+                ph_pool: "stratum+tcp://pool.example.com:3333",
+                ph_wallet: "La dirección de tu cartera",
+                ph_worker: "rig-01",
+                ph_threads: "Auto",
+                ph_cpumax: "100",
+                th_miner: "Minero",
+                th_worker: "Trabajador",
+                th_wallet: "Cartera",
+                th_pool: "Pool",
+                th_hashrate: "Tasa de hash",
+                th_state: "Estado",
+                th_actions: "Registros",
+                stat_total: "Mineros",
+                stat_active: "En ejecución",
+                stat_hashrate: "Tasa de hash",
+                state_running: "En ejecución",
+                state_stopped: "Detenido",
+                state_error: "Error",
+                logs_title: "Registros: ninguno seleccionado",
+                logs_empty: "Selecciona un minero y haz clic en \"Mostrar registros\" para ver aquí la salida de hash.",
+                logs_clear: "Limpiar",
+                alert_select_one: "Selecciona al menos un minero.",
+                alert_missing_cfg: "Introduce la URL del pool, la dirección de la cartera y el nombre del trabajador."
+            }
+        };
+
+        const FALLBACK_TEXT = {
+            alert_select_one: "Please select at least one miner.",
+            alert_missing_cfg: "Please enter Pool URL, Wallet Address and Worker Name.",
+            state_running: "Running",
+            state_stopped: "Stopped",
+            state_error: "Error",
+            logs_title: "Logs: none selected",
+            logs_empty: "Select a miner and click \"Show Logs\" to preview its hashing output here.",
+            logs_clear: "Clear"
+        };
+
+        let CURRENT_LANG = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+
+        function getLangPack() {
+            return LANG_TEXT[CURRENT_LANG] || null;
+        }
+
+        function getText() {
+            return getLangPack() || FALLBACK_TEXT;
+        }
+
+        function applyLang() {
+            // If language is English or not configured → leave UI as-is
+            if (CURRENT_LANG === "en") return;
+
+            const t = getLangPack();
+            if (!t) return;
+
+            document.querySelectorAll("[data-t]").forEach(el => {
+                const key = el.getAttribute("data-t");
+                if (t[key]) el.textContent = t[key];
+            });
+
+            document.querySelectorAll("[data-t-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-t-placeholder");
+                if (t[key]) el.placeholder = t[key];
+            });
+        }
+
+        applyLang();
+
+        /* =========================
+           STATE & ELEMENTS
+        ========================= */
+        const groups = new Map(); // groupName -> color
+        const groupSwitch = document.getElementById("groupSwitch");
+        const minerBody = document.getElementById("minerBody");
+
+        const selectAllCheckbox = document.getElementById("selectAllCheckbox");
+        const btnStartSelected = document.getElementById("btnStartSelected");
+        const btnStopSelected = document.getElementById("btnStopSelected");
+        const btnShowLogs = document.getElementById("btnShowLogs");
+        const btnClearLogs = document.getElementById("btnClearLogs");
+        const btnCloseLogs = document.getElementById("btnCloseLogs");
+
+        const poolInput = document.getElementById("poolInput");
+        const walletInput = document.getElementById("walletInput");
+        const workerInput = document.getElementById("workerInput");
+        const threadsInput = document.getElementById("threadsInput");
+        const cpuMaxInput = document.getElementById("cpuMaxInput");
+
+        const statTotal = document.getElementById("statTotal");
+        const statRunning = document.getElementById("statRunning");
+        const statHashrate = document.getElementById("statHashrate");
+
+        const logsOverlay = document.getElementById("logsOverlay");
+        const logsPanel = document.getElementById("logsPanel");
+        const logsBody = document.getElementById("logsBody");
+        const logsTitle = document.getElementById("logsTitle");
+
+        let activeGroup = "all";
+
+        function openLogsOverlay() {
+            logsOverlay.classList.add("active");
+        }
+
+        function closeLogsOverlay() {
+            logsOverlay.classList.remove("active");
+        }
+
+        /* =========================
+           HOST BRIDGE HELPERS (VB.NET)
+        ========================= */
+        function callHostStartMiner(minerId, pool, wallet, worker, thrdscont, cpumx) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.minerhost &&
+                    typeof window.chrome.webview.hostObjects.minerhost.startminer === "function") {
+
+                    window.chrome.webview.hostObjects.minerhost.startminer(
+                        minerId || "",
+                        pool || "",
+                        wallet || "",
+                        worker || "",
+                        thrdscont || "",
+                        cpumx || ""
+                    );
+                }
+            } catch (e) {
+                console.error("Error calling minerhost.startminer:", e);
+            }
+        }
+
+        function callHostStopMiner(minerId) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.minerhost &&
+                    typeof window.chrome.webview.hostObjects.minerhost.stopminer === "function") {
+
+                    window.chrome.webview.hostObjects.minerhost.stopminer(
+                        minerId || ""
+                    );
+                }
+            } catch (e) {
+                console.error("Error calling minerhost.stopminer:", e);
+            }
+        }
+
+        function callHostRequestLogs(minerId) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.minerhost &&
+                    typeof window.chrome.webview.hostObjects.minerhost.requestlogs === "function") {
+
+                    window.chrome.webview.hostObjects.minerhost.requestlogs(
+                        minerId || ""
+                    );
+                }
+            } catch (e) {
+                console.error("Error calling minerhost.requestlogs:", e);
+            }
+        }
+
+        function HostAlert(msg) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.minerhost &&
+                    typeof window.chrome.webview.hostObjects.minerhost.Alert === "function") {
+
+                    window.chrome.webview.hostObjects.minerhost.Alert(msg || "");
+                } else {
+                    console.warn("minerhost.Alert not available. Message:", msg);
+                }
+            } catch (e) {
+                console.error("Error calling minerhost.Alert:", e);
+            }
+        }
+
+        /* =========================
+           GROUP PILLS / FILTER
+        ========================= */
+        function createGroupPill(groupName, groupColor) {
+            if (groups.has(groupName)) return;
+
+            groups.set(groupName, groupColor);
+
+            const pill = document.createElement("button");
+            pill.className = "server-pill";
+            pill.dataset.group = groupName;
+            pill.textContent = groupName;
+            pill.style.setProperty("--pill-color", groupColor || "#22c55e");
+
+            groupSwitch.appendChild(pill);
+        }
+
+        function setActiveGroup(group) {
+            activeGroup = group;
+
+            document
+                .querySelectorAll(".server-pill")
+                .forEach(p => p.classList.toggle("active", p.dataset.group === group));
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const rows = document.querySelectorAll(".log-row");
+
+            rows.forEach(row => {
+                const rowGroup = row.dataset.group;
+                const matchesGroup = activeGroup === "all" || rowGroup === activeGroup;
+                row.style.display = matchesGroup ? "" : "none";
+            });
+        }
+
+        groupSwitch.addEventListener("click", e => {
+            const pill = e.target.closest(".server-pill");
+            if (!pill) return;
+            setActiveGroup(pill.dataset.group);
+        });
+
+        /* =========================
+           SELECT ALL
+        ========================= */
+        selectAllCheckbox.addEventListener("change", e => {
+            const checked = e.target.checked;
+            document.querySelectorAll(".row-checkbox").forEach(cb => {
+                const row = cb.closest(".log-row");
+                if (!row) return;
+                if (row.style.display === "none") return;
+                cb.checked = checked;
+            });
+        });
+
+        /* =========================
+           BUTTON HANDLERS
+        ========================= */
+        btnStartSelected.addEventListener("click", () => {
+            const t = getText();
+            const pool = (poolInput.value || "").trim();
+            const wallet = (walletInput.value || "").trim();
+            const worker = (workerInput.value || "").trim();
+            const thrdscont = (threadsInput.value || "").trim();
+            const cpumx = (cpuMaxInput.value || "").trim();
+
+            const selectedRows = Array.from(document.querySelectorAll(".row-checkbox:checked"))
+                .map(cb => cb.closest(".log-row"))
+                .filter(Boolean);
+
+            if (selectedRows.length === 0) {
+                HostAlert(t.alert_select_one);
+                return;
+            }
+
+            if (!pool || !wallet || !worker) {
+                HostAlert(t.alert_missing_cfg);
+                return;
+            }
+
+            selectedRows.forEach(row => {
+                const minerId = (row.dataset.minerid || "").trim();
+                if (!minerId) return;
+                callHostStartMiner(minerId, pool, wallet, worker, thrdscont, cpumx);
+            });
+        });
+
+        btnStopSelected.addEventListener("click", () => {
+            const t = getText();
+
+            const selectedRows = Array.from(document.querySelectorAll(".row-checkbox:checked"))
+                .map(cb => cb.closest(".log-row"))
+                .filter(Boolean);
+
+            if (selectedRows.length === 0) {
+                HostAlert(t.alert_select_one);
+                return;
+            }
+
+            selectedRows.forEach(row => {
+                const minerId = (row.dataset.minerid || "").trim();
+                if (!minerId) return;
+                callHostStopMiner(minerId);
+            });
+        });
+
+        function prepareLogsForRow(row) {
+            const t = getText();
+            const minerId = (row.dataset.minerid || "").trim();
+            const minerName = row.querySelector(".miner-cell")?.textContent || minerId;
+
+            logsTitle.textContent = "Logs: " + (minerName || minerId || "unknown");
+            logsBody.innerHTML = "";
+            const info = document.createElement("div");
+            info.className = "logs-empty";
+            info.textContent = "Waiting for logs from host...";
+            logsBody.appendChild(info);
+
+            openLogsOverlay();
+            callHostRequestLogs(minerId);
+        }
+
+        btnShowLogs.addEventListener("click", () => {
+            const t = getText();
+
+            const selectedRows = Array.from(document.querySelectorAll(".row-checkbox:checked"))
+                .map(cb => cb.closest(".log-row"))
+                .filter(Boolean);
+
+            if (selectedRows.length === 0) {
+                HostAlert(t.alert_select_one);
+                return;
+            }
+
+            // for now: if multiple, use first
+            const row = selectedRows[0];
+            prepareLogsForRow(row);
+        });
+
+        btnClearLogs.addEventListener("click", () => {
+            const t = getText();
+            logsTitle.textContent = t.logs_title;
+            logsBody.innerHTML = "";
+            const empty = document.createElement("div");
+            empty.className = "logs-empty";
+            empty.textContent = t.logs_empty;
+            logsBody.appendChild(empty);
+        });
+
+        btnCloseLogs.addEventListener("click", () => {
+            closeLogsOverlay();
+        });
+
+        logsOverlay.addEventListener("click", (e) => {
+            if (e.target === logsOverlay) {
+                closeLogsOverlay();
+            }
+        });
+
+        // Logs button in each row (event delegation)
+        minerBody.addEventListener("click", (e) => {
+            const btn = e.target.closest(".row-log-btn");
+            if (!btn) return;
+
+            const row = btn.closest(".log-row");
+            if (!row) return;
+
+            const rowCheckbox = row.querySelector(".row-checkbox");
+            if (rowCheckbox) rowCheckbox.checked = true;
+
+            prepareLogsForRow(row);
+        });
+
+        /* =========================
+           WINDOW DRAG (like your other pages)
+        ========================= */
+        document.querySelector(".wrap").addEventListener("mousedown", e => {
+            if (e.button !== 0) return;
+
+            const target = e.target;
+            const tag = target.tagName.toLowerCase();
+            const interactiveTags = ["input", "button", "select", "textarea", "a", "label", "svg", "path", "span"];
+            if (interactiveTags.includes(tag)) return;
+            if (target.closest(".no-drag")) return;
+
+            e.preventDefault();
+            try {
+                window.chrome.webview.hostObjects.minerhost.startdrag();
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        /* =========================
+           PUBLIC API FOR VB.NET
+           addMiner & updateMinerRow & updateMinerDetails & updateMinerLogs
+        ========================= */
+
+        // avatarBase64, minerName, workerName, wallet, pool, groupName, groupColor,
+        // minerId, algorithm, hashrate, state ("running"/"stopped"/"error")
+        function addMiner(
+            avatarBase64,
+            minerName,
+            workerName,
+            wallet,
+            pool,
+            groupName,
+            groupColor,
+            minerId,
+            algorithm,
+            hashrate,
+            state
+        ) {
+            createGroupPill(groupName, groupColor);
+
+            const normalizedState = String(state || "").toLowerCase();
+            let stateClass = "state-stopped";
+            let stateLabel = "OFF";
+
+            if (normalizedState === "running" || normalizedState === "active") {
+                stateClass = "state-running";
+                stateLabel = "ON";
+            } else if (normalizedState === "error" || normalizedState === "failed") {
+                stateClass = "state-error";
+                stateLabel = "ERROR";
+            }
+
+            const row = document.createElement("div");
+            row.className = "log-row";
+            row.dataset.group = groupName;
+            row.dataset.minerid = minerId || "";
+            row.dataset.algorithm = algorithm || "";
+            row.dataset.hashrate = hashrate || "0";
+            row.dataset.state = normalizedState || "stopped";
+
+            const shortWallet = wallet ? (wallet.length > 18 ? wallet.slice(0, 8) + "…" + wallet.slice(-6) : wallet) : "-";
+            const shortPool = pool ? (pool.length > 32 ? pool.slice(0, 28) + "…" : pool) : "-";
+            const hrText = hashrate || "0";
+
+            row.innerHTML = `
+                    <div class="log-select">
+                        <input type="checkbox" class="row-checkbox checkbox-sm">
+                        <img class="avatar" src="data:image/png;base64,${avatarBase64 || ""}" alt="" />
+                    </div>
+                    <div class="miner-cell" title="${minerName || ""}">${minerName || "-"}</div>
+                    <div class="worker-cell" title="${workerName || ""}">${workerName || "-"}</div>
+                    <div class="wallet-cell" title="${wallet || ""}">${shortWallet}</div>
+                    <div class="pool-cell" title="${pool || ""}">${shortPool}</div>
+                    <div class="hashrate-cell">
+                        <span class="state-pill hashrate-pill" title="${hrText}">${hrText}</span>
+                    </div>
+                    <div class="state-cell">
+                        <span class="state-pill ${stateClass}">${stateLabel}</span>
+                    </div>
+                    <div class="action-cell">
+                        <button class="row-log-btn" title="Logs">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5 4h14a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.8.4L17 16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 4v2h10V8H7zm0 4v2h6v-2H7z"/>
+                            </svg>
+                            <span>Logs</span>
+                        </button>
+                    </div>
+                `;
+
+            minerBody.appendChild(row);
+            applyFilters();
+            recomputeStats();
+        }
+
+        // Update an existing miner row (hashrate/state)
+        function updateMinerRow(minerId, hashrate, state) {
+            if (!minerId) return;
+
+            const rows = document.querySelectorAll(".log-row");
+            let row = null;
+            rows.forEach(r => {
+                if ((r.dataset.minerid || "") === String(minerId)) {
+                    row = r;
+                }
+            });
+
+            if (!row) return;
+
+            const t = getText();
+            const normalizedState = String(state || "").toLowerCase();
+
+            let stateClass = "state-stopped";
+            let stateLabel = t.state_stopped;
+
+            if (normalizedState === "running" || normalizedState === "active") {
+                stateClass = "state-running";
+                stateLabel = t.state_running;
+            } else if (normalizedState === "error" || normalizedState === "failed") {
+                stateClass = "state-error";
+                stateLabel = t.state_error;
+            }
+
+            row.dataset.state = normalizedState || "stopped";
+            row.dataset.hashrate = hashrate || row.dataset.hashrate || "0";
+
+            const hrCell = row.querySelector(".hashrate-cell .hashrate-pill");
+            if (hrCell) {
+                const hrText = hashrate || "0";
+                hrCell.textContent = hrText;
+                hrCell.title = hrText;
+            }
+
+            const stateSpan = row.querySelector(".state-cell .state-pill");
+            if (stateSpan) {
+                stateSpan.className = "state-pill " + stateClass;
+                stateSpan.textContent = stateLabel;
+            }
+
+            recomputeStats();
+        }
+
+        // Update *details* (worker, wallet, pool, hashrate) for an existing miner
+        function updateMinerDetails(minerId, workerName, wallet, pool, hashrate) {
+            if (!minerId) return;
+
+            const rows = document.querySelectorAll(".log-row");
+            let row = null;
+            rows.forEach(r => {
+                if ((r.dataset.minerid || "") === String(minerId)) {
+                    row = r;
+                }
+            });
+
+            if (!row) return;
+
+            // WORKER
+            if (typeof workerName === "string") {
+                const workerCell = row.querySelector(".worker-cell");
+                if (workerCell) {
+                    workerCell.textContent = workerName || "-";
+                    workerCell.title = workerName || "";
+                }
+            }
+
+            // WALLET
+            if (typeof wallet === "string") {
+                const walletCell = row.querySelector(".wallet-cell");
+                if (walletCell) {
+                    const shortWallet = wallet
+                        ? (wallet.length > 18
+                            ? wallet.slice(0, 8) + "…" + wallet.slice(-6)
+                            : wallet)
+                        : "-";
+                    walletCell.textContent = shortWallet;
+                    walletCell.title = wallet || "";
+                }
+            }
+
+            // POOL
+            if (typeof pool === "string") {
+                const poolCell = row.querySelector(".pool-cell");
+                if (poolCell) {
+                    const shortPool = pool
+                        ? (pool.length > 32
+                            ? pool.slice(0, 28) + "…"
+                            : pool)
+                        : "-";
+                    poolCell.textContent = shortPool;
+                    poolCell.title = pool || "";
+                }
+            }
+
+            // HASHRATE
+            if (typeof hashrate === "string") {
+                row.dataset.hashrate = hashrate || row.dataset.hashrate || "0";
+                const hrCell = row.querySelector(".hashrate-cell .hashrate-pill");
+                if (hrCell) {
+                    const hrText = hashrate || "0";
+                    hrCell.textContent = hrText;
+                    hrCell.title = hrText;
+                }
+            }
+
+            recomputeStats();
+        }
+
+        // Called by host when logs are ready for a miner
+        function updateMinerLogs(minerId, logText) {
+            const rows = document.querySelectorAll(".log-row");
+            let row = null;
+            rows.forEach(r => {
+                if ((r.dataset.minerid || "") === String(minerId)) {
+                    row = r;
+                }
+            });
+
+            const minerName = row?.querySelector(".miner-cell")?.textContent || minerId || "Unknown";
+
+            logsTitle.textContent = "Logs: " + minerName;
+            logsBody.innerHTML = "";
+            const pre = document.createElement("pre");
+            pre.textContent = logText || "";
+            logsBody.appendChild(pre);
+
+            openLogsOverlay();
+        }
+
+        // recalc total/running/hashrate sum
+        function recomputeStats() {
+            const rows = document.querySelectorAll(".log-row");
+            let total = 0;
+            let running = 0;
+            let hashrateSum = 0;
+
+            rows.forEach(row => {
+                total++;
+                const state = (row.dataset.state || "").toLowerCase();
+                if (state === "running" || state === "active") running++;
+
+                const hr = parseFloat(row.dataset.hashrate || "0");
+                if (!isNaN(hr)) hashrateSum += hr;
+            });
+
+            statTotal.textContent = total;
+            statRunning.textContent = running;
+            statHashrate.textContent = hashrateSum.toFixed(2) + " H/s";
+        }
+
+        // Expose functions to global scope for VB
+        window.addMiner = addMiner;
+        window.updateMinerRow = updateMinerRow;
+        window.updateMinerDetails = updateMinerDetails;
+        window.updateMinerLogs = updateMinerLogs;
+    </script>
+
+</body>
+
+</html>

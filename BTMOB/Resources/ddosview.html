@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="[LNG]">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Engines</title>
+
+    <style>
+        :root {
+            --bg: #060a0f;
+            --panel: #0e1621;
+            --muted: #91a3b6;
+            --text: #e6edf3;
+            --accent: #02b075;
+            --accent-2: #26d8a7;
+            --danger: #e21014;
+            --border: #1a2533;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 5px;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        .wrap {
+            background: transparent;
+            padding: 5px;
+            border-radius: var(--radius);
+        }
+
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--accent), var(--accent-2));
+            border-radius: 8px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .leftside {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(from 220deg at 50% 50%, rgba(2, 176, 117, 0.25), rgba(38, 216, 167, 0.15), rgba(2, 176, 117, 0.25));
+            border: 1px solid rgba(7, 197, 133, 0.45);
+        }
+
+        /* SECOND ROW: server pills + buttons */
+        .secondrow {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .server-switch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .server-pill {
+            position: relative;
+            padding: 6px 14px 6px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #0b1420;
+            color: var(--muted);
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.18s ease;
+            outline: none;
+        }
+
+            .server-pill::before {
+                content: "";
+                position: absolute;
+                left: 9px;
+                width: 8px;
+                height: 8px;
+                border-radius: 999px;
+                background: var(--pill-color, var(--accent-2));
+            }
+
+            .server-pill:hover {
+                color: var(--accent-2);
+                border-color: var(--accent-2);
+                box-shadow: 0 0 10px var(--accent-2);
+                background: #101a28;
+            }
+
+            .server-pill.active {
+                color: var(--accent-2);
+                border-color: var(--accent-2);
+                background: radial-gradient(circle at 0 0, rgba(38, 216, 167, 0.3), #0b1522);
+            }
+
+        /* BUTTONS */
+        .header-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 90px;
+            height: 50px;
+            font-size: 10.5px;
+            font-weight: bold;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+            .btn:hover {
+                color: var(--accent-2);
+                fill: var(--accent-2);
+                border-color: var(--accent-2);
+                box-shadow: 0 0 10px var(--accent-2);
+            }
+
+            .btn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+        /* THIRD ROW: engine config */
+        .thirdrow {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            box-sizing: border-box;
+        }
+
+        .engine-config {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .engine-config-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .engine-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            opacity: 0.9;
+            margin-left: 5px;
+        }
+
+        .engine-input {
+            padding: 6px 10px;
+            background: rgba(12, 18, 32, 0.96);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d5deea;
+            font-size: 0.82rem;
+            outline: none;
+            min-width: 160px;
+        }
+
+            .engine-input:focus {
+                border-color: var(--accent-2);
+                box-shadow: 0 0 0 1px rgba(38, 216, 167, 0.5), 0 0 20px rgba(38, 216, 167, 0.3);
+            }
+
+        .engine-select {
+            padding: 6px 28px 6px 10px;
+            background: rgba(12, 18, 32, 0.96);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d5deea;
+            font-size: 0.82rem;
+            outline: none;
+            min-width: 150px;
+            appearance: none;
+            position: relative;
+            background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
+            background-position: calc(100% - 14px) 50%, calc(100% - 10px) 50%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+
+        /* TABLE */
+        .log-table {
+            margin-top: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: linear-gradient(145deg, #0d1722 0%, #0a1119 100%);
+            max-height: 65vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .log-header,
+        .log-row {
+            display: grid;
+            /* checkbox+avatar | name | ip | state | command | type */
+            grid-template-columns: 40px 1.6fr 1.4fr 1.0fr 2.0fr 1.0fr;
+            align-items: center;
+            gap: 18px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+        }
+
+        .log-header {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: rgba(6, 10, 15, 0.98);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .log-body {
+            overflow-y: auto;
+        }
+
+        .log-row {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: default;
+            transition: 0.16s ease;
+        }
+
+            .log-row:last-child {
+                border-bottom: none;
+            }
+
+            .log-row:hover {
+                background: radial-gradient(circle at top left, rgba(38, 216, 167, 0.16), transparent 60%);
+            }
+
+        .log-select {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 50px;
+            justify-content: flex-start;
+        }
+
+        .log-header-check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            object-fit: cover;
+            background: #050814;
+        }
+
+        .client-cell,
+        .ip-cell,
+        .state-cell,
+        .command-cell,
+        .type-cell {
+            font-size: 0.78rem;
+            color: var(--muted);
+            white-space: nowrap;
+            /* overflow: hidden; */
+            text-overflow: ellipsis;
+        }
+
+        .client-cell {
+            color: var(--accent-2);
+        }
+
+        .state-pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.69rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .state-active {
+            color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.8);
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .state-inactive {
+            color: #9ca3af;
+            border-color: rgba(156, 163, 175, 0.7);
+            background: rgba(31, 41, 55, 0.7);
+        }
+
+        /* SMALL CHECKBOX */
+        .checkbox-sm {
+            width: 16px;
+            height: 16px;
+            appearance: none;
+            background: #050814;
+            border: 1px solid #273449;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+            display: grid;
+            place-items: center;
+        }
+
+            .checkbox-sm::before {
+                content: "";
+                width: 10px;
+                height: 10px;
+                border-radius: 3px;
+                transform: scale(0);
+                transition: transform 0.18s ease;
+                background: linear-gradient(135deg, #00ffb0, #08c983);
+                box-shadow: 0 0 8px rgba(0, 255, 176, 0.6);
+            }
+
+            .checkbox-sm:checked {
+                border-color: rgba(0, 255, 176, 0.9);
+                background: radial-gradient(circle at 0 0, rgba(0, 255, 189, 0.3), #041215);
+                box-shadow: 0 0 0 1px rgba(0, 255, 189, 0.55);
+                transform: translateY(-1px);
+            }
+
+                .checkbox-sm:checked::before {
+                    transform: scale(1);
+                }
+
+        @media (max-width: 900px) {
+
+            .log-header,
+            .log-row {
+                grid-template-columns: 40px 1.8fr 1.6fr 1.0fr 2.2fr;
+            }
+
+            .type-cell {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                align-items: flex-start;
+            }
+
+            .secondrow {
+                align-items: flex-start;
+            }
+
+            .thirdrow {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        .engine-label-top {
+            display: flex;
+            padding: 5px;
+            gap: 3px;
+            margin-right: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .engine-label-top svg {
+                margin-left: 20px;
+            }
+    </style>
+</head>
+
+<body onselectstart="return false;" ondragstart="return false;" oncontextmenu="return false;">
+    <div class="wrap">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="leftside">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                         fill="currentColor">
+                        <path d="M335-48q-120 0-204-84.5T47-337q0-119 83.5-202.5T333-623q4 0 8-.5t8-.5l41-69q9-17 28.5-22t36.5 5l42 23 1-2q24-43 70.5-55t88.5 12l35 20-36 62-35-20q-16-9-33.5-4.5T561-654l-2 3 41 24q17 10 23 29.5t-5 36.5l-40 69q23 35 34 75t11 82q0 120-84 203.5T335-48Zm438-553v-72h120v72H773ZM588-807v-120h72v120h-72Zm191 79-51-51 85-85 50 51-84 85Z" />
+                    </svg>
+                </div>
+                <div class="title" data-t="title">DoS Manager</div>
+            </div>
+            <span class="engine-label-top">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                     fill="currentColor">
+                    <path d="M96-192v-92q0-26 12.5-47.5T143-366q54-32 114.5-49T384-432q66 0 126.5 17T625-366q22 13 34.5 34.5T672-284v92H96Zm648 0v-92q0-42-19.5-78T672-421q39 8 75.5 21.5T817-366q22 13 34.5 34.5T864-284v92H744ZM384-480q-60 0-102-42t-42-102q0-60 42-102t102-42q60 0 102 42t42 102q0 60-42 102t-102 42Zm336-144q0 60-42 102t-102 42q-8 0-15-.5t-15-2.5q25-29 39.5-64.5T600-624q0-41-14.5-76.5T546-765q8-2 15-2.5t15-.5q60 0 102 42t42 102Z" />
+                </svg>
+                <span id="totalcount">0</span>
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                     fill="#75FB4C">
+                    <path d="M480-480q-60 0-102-42t-42-102q0-60 42-102t102-42q60 0 102 42t42 102q0 60-42 102t-102 42ZM192-192v-96q0-23 12.5-43.5T239-366q55-32 116.5-49T480-432q63 0 124.5 17T721-366q22 13 34.5 34t12.5 44v96H192Z" />
+                </svg>
+                <span id="activcount">0</span>
+            </span>
+        </div>
+
+        <!-- SECOND ROW (server pills + actions) -->
+        <div class="secondrow">
+            <div class="server-switch" id="serverSwitch">
+                <button class="server-pill active" data-server="all" style="--pill-color:#22c55e" data-t="all_servers">
+                    All Servers
+                </button>
+            </div>
+
+            <div class="header-buttons">
+                <button class="btn" id="btnStartSelected">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                         fill="currentColor">
+                        <path d="M336-216v-528l408 264-408 264Z" />
+                    </svg>
+                    <span data-t="btn_start_selected">Start</span>
+                </button>
+                <button class="btn" id="btnStopSelected">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                         fill="currentColor">
+                        <path d="M564-228v-504h168v504H564Zm-336 0v-504h168v504H228Z" />
+                    </svg>
+                    <span data-t="btn_stop_selected">Stop</span>
+                </button>
+                <!-- <button class="btn" id="btnStartAll">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M200-200v-560l320 280-320 280Zm360 0v-560h80v560h-80Z" />
+                    </svg>
+                    <span data-t="btn_start_all">Start All</span>
+                </button> -->
+                <!-- <button class="btn" id="btnStopAll">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M260-260v-440h140v440H260Zm300 0v-440h140v440H560Z" />
+                    </svg>
+                    <span data-t="btn_stop_all">Stop All</span>
+                </button> -->
+            </div>
+        </div>
+
+        <!-- THIRD ROW: engine config -->
+        <div class="thirdrow">
+            <div class="engine-config">
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_cmd1">URL or IP</div>
+                    <input id="cmdInput1" class="engine-input" data-t-placeholder="ph_cmd1" placeholder="Command 1" />
+                </div>
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_cmd2">Port</div>
+                    <input id="cmdInput2" class="engine-input" data-t-placeholder="ph_cmd2" placeholder="Command 2" />
+                </div>
+                <div class="engine-config-group">
+                    <div class="engine-label" data-t="label_type">Engine Type</div>
+                    <select id="engineType" class="engine-select">
+                        <option value="default">Default</option>
+                        <option value="HTTP_FLOOD">HTTP FLOOD</option>
+                        <option value="HTTP_POST_FLOOD">POST FLOOD</option>
+                        <option value="SLOWLORIS">SLOW LORIS</option>
+                        <option value="SLOWPOST">SLOW POST</option>
+                        <option value="SLOWREAD">SLOW READ</option>
+                        <option value="RUDY">RUDY</option>
+                        <option value="IOT_BOTNET">IOT BOTNET</option>
+                    </select>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- CLIENT TABLE -->
+        <div class="log-table">
+            <div class="log-header">
+                <div class="log-header-check">
+                    <input type="checkbox" id="selectAllCheckbox" class="checkbox-sm" />
+                </div>
+                <div data-t="th_client">Client</div>
+                <div data-t="th_ip">IP</div>
+                <div data-t="th_state">State</div>
+                <div data-t="th_command">Command</div>
+                <div data-t="th_type">Type</div>
+            </div>
+            <div class="log-body" id="logBody"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================
+           MULTI-LANGUAGE SYSTEM
+        ========================= */
+        const LANG_TEXT = {
+            en: {
+                title: "DoS Manager",
+                all_servers: "All Servers",
+                btn_start_selected: "Start",
+                btn_stop_selected: "Stop",
+                label_cmd1: "URL or IP",
+                label_cmd2: "Port",
+                ph_cmd1: "example.com or 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "Engine Type",
+                th_client: "Client",
+                th_ip: "IP",
+                th_state: "State",
+                th_command: "Command",
+                th_type: "Type",
+                state_active: "Active",
+                state_inactive: "Not Active"
+            },
+            ar: {
+                title: "DoS Manager",
+                all_servers: "كل الخوادم",
+                btn_start_selected: "بدء",
+                btn_stop_selected: "إيقاف",
+                label_cmd1: "الرابط أو عنوان IP",
+                label_cmd2: "المنفذ",
+                ph_cmd1: "example.com أو 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "نوع المحرك",
+                th_client: "العميل",
+                th_ip: "IP",
+                th_state: "الحالة",
+                th_command: "الأمر",
+                th_type: "النوع",
+                state_active: "نشط",
+                state_inactive: "غير نشط"
+            },
+            zh: {
+                title: "DoS Manager",
+                all_servers: "所有服务器",
+                btn_start_selected: "启动",
+                btn_stop_selected: "停止",
+                label_cmd1: "URL 或 IP",
+                label_cmd2: "端口",
+                ph_cmd1: "example.com 或 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "引擎类型",
+                th_client: "客户端",
+                th_ip: "IP",
+                th_state: "状态",
+                th_command: "命令",
+                th_type: "类型",
+                state_active: "运行中",
+                state_inactive: "未运行"
+            },
+            tr: {
+                title: "DoS Manager",
+                all_servers: "Tüm Sunucular",
+                btn_start_selected: "Başlat",
+                btn_stop_selected: "Durdur",
+                label_cmd1: "URL veya IP",
+                label_cmd2: "Port",
+                ph_cmd1: "example.com veya 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "Motor Tipi",
+                th_client: "İstemci",
+                th_ip: "IP",
+                th_state: "Durum",
+                th_command: "Komut",
+                th_type: "Tip",
+                state_active: "Aktif",
+                state_inactive: "Pasif"
+            },
+            ru: {
+                title: "DoS Manager",
+                all_servers: "Все серверы",
+                btn_start_selected: "Запустить",
+                btn_stop_selected: "Остановить",
+                label_cmd1: "URL или IP",
+                label_cmd2: "Порт",
+                ph_cmd1: "example.com или 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "Тип движка",
+                th_client: "Клиент",
+                th_ip: "IP",
+                th_state: "Состояние",
+                th_command: "Команда",
+                th_type: "Тип",
+                state_active: "Активен",
+                state_inactive: "Не активен"
+            },
+            es: {
+                title: "DoS Manager",
+                all_servers: "Todos los servidores",
+                btn_start_selected: "Iniciar",
+                btn_stop_selected: "Detener",
+                label_cmd1: "URL o IP",
+                label_cmd2: "Puerto",
+                ph_cmd1: "example.com o 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "Tipo de motor",
+                th_client: "Cliente",
+                th_ip: "IP",
+                th_state: "Estado",
+                th_command: "Comando",
+                th_type: "Tipo",
+                state_active: "Activo",
+                state_inactive: "Inactivo"
+            },
+            pt: {
+                title: "DoS Manager",
+                all_servers: "Todos os servidores",
+                btn_start_selected: "Iniciar",
+                btn_stop_selected: "Parar",
+                label_cmd1: "URL ou IP",
+                label_cmd2: "Porta",
+                ph_cmd1: "example.com ou 10.1.1.1",
+                ph_cmd2: "80",
+                label_type: "Tipo de motor",
+                th_client: "Cliente",
+                th_ip: "IP",
+                th_state: "Estado",
+                th_command: "Comando",
+                th_type: "Tipo",
+                state_active: "Ativo",
+                state_inactive: "Inativo"
+            }
+        };
+
+        function applyLang() {
+            let lang = document.documentElement.lang || "en";
+            let t = LANG_TEXT[lang] || LANG_TEXT.en;
+
+            document.querySelectorAll("[data-t]").forEach(el => {
+                const key = el.getAttribute("data-t");
+                if (t[key]) el.textContent = t[key];
+            });
+
+            document.querySelectorAll("[data-t-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-t-placeholder");
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            // Also update select option text
+            document.querySelectorAll("#engineType option").forEach(opt => {
+                const key = opt.getAttribute("data-t");
+                if (key && t[key]) opt.textContent = t[key];
+            });
+        }
+
+        applyLang();
+
+        /* =========================
+           LOGIC
+        ========================= */
+        const servers = new Map(); // serverName -> color
+        const serverSwitch = document.getElementById("serverSwitch");
+        const logBody = document.getElementById("logBody");
+
+        const selectAllCheckbox = document.getElementById("selectAllCheckbox");
+        const btnStartSelected = document.getElementById("btnStartSelected");
+        const btnStopSelected = document.getElementById("btnStopSelected");
+        const activcount = document.getElementById("activcount");
+        const totalcount = document.getElementById("totalcount");
+
+        const cmdInput1 = document.getElementById("cmdInput1");
+        const cmdInput2 = document.getElementById("cmdInput2");
+        const engineTypeSelect = document.getElementById("engineType");
+
+        let activeServer = "all";
+
+        function updatestates(totalnum, activnum) {
+            try {
+                if (totalcount) {
+                    totalcount.innerText = totalnum;
+                }
+                if (activcount) {
+                    activcount.innerText = activnum;
+                }
+
+            } catch (error) {
+
+            }
+        }
+
+        function createServerPill(serverName, serverColor) {
+            if (servers.has(serverName)) return;
+
+            servers.set(serverName, serverColor);
+
+            const pill = document.createElement("button");
+            pill.className = "server-pill";
+            pill.dataset.server = serverName;
+            pill.textContent = serverName;
+            pill.style.setProperty("--pill-color", serverColor);
+
+            serverSwitch.appendChild(pill);
+        }
+
+        function setActiveServer(server) {
+            activeServer = server;
+
+            document
+                .querySelectorAll(".server-pill")
+                .forEach(p => p.classList.toggle("active", p.dataset.server === server));
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const rows = document.querySelectorAll(".log-row");
+
+            rows.forEach(row => {
+                const rowServer = row.dataset.server;
+                const matchesServer = activeServer === "all" || rowServer === activeServer;
+                row.style.display = matchesServer ? "" : "none";
+            });
+        }
+
+        serverSwitch.addEventListener("click", e => {
+            const pill = e.target.closest(".server-pill");
+            if (!pill) return;
+            setActiveServer(pill.dataset.server);
+        });
+
+        // select-all
+        selectAllCheckbox.addEventListener("change", e => {
+            const checked = e.target.checked;
+            document.querySelectorAll(".row-checkbox").forEach(cb => {
+                cb.checked = checked && cb.closest(".log-row").style.display !== "none";
+            });
+        });
+
+        /* =========================
+           HOST BRIDGE HELPERS
+        ========================= */
+
+        function callHostStartEngine(clientId, cmd1, cmd2, engineType) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.enghost &&
+                    typeof window.chrome.webview.hostObjects.enghost.startengine === "function") {
+
+                    window.chrome.webview.hostObjects.enghost.startengine(
+                        clientId || "",
+                        cmd1 || "",
+                        cmd2 || "",
+                        engineType || ""
+
+                    );
+                }
+            } catch (e) {
+                console.error("Error calling enghost.startengine:", e);
+            }
+        }
+
+        function callHostStopEngine(clientId) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.enghost &&
+                    typeof window.chrome.webview.hostObjects.enghost.stopengine === "function") {
+
+                    window.chrome.webview.hostObjects.enghost.stopengine(
+                        clientId || ""
+                    );
+                }
+            } catch (e) {
+                console.error("Error calling enghost.stopengine:", e);
+            }
+        }
+        function Alert(msg) {
+            try {
+                if (window.chrome &&
+                    window.chrome.webview &&
+                    window.chrome.webview.hostObjects &&
+                    window.chrome.webview.hostObjects.enghost &&
+                    typeof window.chrome.webview.hostObjects.enghost.Alert === "function") {
+
+                    window.chrome.webview.hostObjects.enghost.Alert(msg || "");
+                } else {
+                    console.warn("enghost.Alert is not available. Message:", msg);
+                }
+            } catch (e) {
+                console.error("Error calling enghost.Alert:", e);
+            }
+        }
+
+        // function callHostStartAll(serverName, engineType, cmd1, cmd2) {
+        //     try {
+        //         if (window.chrome &&
+        //             window.chrome.webview &&
+        //             window.chrome.webview.hostObjects &&
+        //             window.chrome.webview.hostObjects.enghost &&
+        //             typeof window.chrome.webview.hostObjects.enghost.startall === "function") {
+
+        //             window.chrome.webview.hostObjects.enghost.startall(
+        //                 serverName || "",
+        //                 engineType || "",
+        //                 cmd1 || "",
+        //                 cmd2 || ""
+        //             );
+        //         }
+        //     } catch (e) {
+        //         console.error("Error calling enghost.startall:", e);
+        //     }
+        // }
+
+        // function callHostStopAll(serverName) {
+        //     try {
+        //         if (window.chrome &&
+        //             window.chrome.webview &&
+        //             window.chrome.webview.hostObjects &&
+        //             window.chrome.webview.hostObjects.enghost &&
+        //             typeof window.chrome.webview.hostObjects.enghost.stopall === "function") {
+
+        //             window.chrome.webview.hostObjects.enghost.stopall(
+        //                 serverName || ""
+        //             );
+        //         }
+        //     } catch (e) {
+        //         console.error("Error calling enghost.stopall:", e);
+        //     }
+        // }
+
+        /* =========================
+           BUTTON HANDLERS
+        ========================= */
+
+        btnStartSelected.addEventListener("click", () => {
+            const cmd1 = (cmdInput1.value || "").trim();
+            const cmd2 = (cmdInput2.value || "").trim();
+            const engineType = engineTypeSelect.value || "default";
+
+            // collect selected rows
+            const selectedRows = Array.from(document.querySelectorAll(".row-checkbox:checked"))
+                .map(cb => cb.closest(".log-row"))
+                .filter(row => !!row);
+
+            if (selectedRows.length === 0) {
+                Alert("Please select at least one client.");
+                return;
+            }
+
+            // basic validation for URL/IP and Port
+            if (!cmd1 || !cmd2) {
+                Alert("Please enter both URL/IP and Port.");
+                return;
+            }
+
+            const portNum = Number(cmd2);
+            if (!Number.isInteger(portNum) || portNum < 1 || portNum > 65535) {
+                Alert("Port must be a number between 1 and 65535.");
+                return;
+            }
+
+            // call host for each selected client
+            selectedRows.forEach(row => {
+                const clientId = (row.dataset.clientid || "").trim();
+                if (!clientId) {
+                    console.warn("Row missing clientid, skipping:", row);
+                    return;
+                }
+                // signature you showed: (clientId, cmd1, cmd2, engineType)
+                callHostStartEngine(clientId, cmd1, cmd2, engineType);
+            });
+        });
+
+        btnStopSelected.addEventListener("click", () => {
+            const selectedRows = Array.from(document.querySelectorAll(".row-checkbox:checked"))
+                .map(cb => cb.closest(".log-row"))
+                .filter(row => !!row);
+
+            if (selectedRows.length === 0) {
+                Alert("Please select at least one client.");
+                return;
+            }
+
+            selectedRows.forEach(row => {
+                const clientId = (row.dataset.clientid || "").trim();
+                if (!clientId) {
+                    console.warn("Row missing clientid, skipping:", row);
+                    return;
+                }
+                // signature you showed: (clientId)
+                callHostStopEngine(clientId);
+            });
+        });
+
+
+        // btnStartAll.addEventListener("click", () => {
+        //     const cmd1 = cmdInput1.value || "";
+        //     const cmd2 = cmdInput2.value || "";
+        //     const engineType = engineTypeSelect.value || "default";
+        //     callHostStartAll(activeServer === "all" ? "" : activeServer, engineType, cmd1, cmd2);
+        // });
+
+        // btnStopAll.addEventListener("click", () => {
+        //     callHostStopAll(activeServer === "all" ? "" : activeServer);
+        // });
+
+        /* =========================
+           ADD CLIENT (API for VB)
+           avatarBase64, name, ip, engineState, command,
+           serverName, serverColor, clientId, engineType
+        ========================= */
+        function addClient(
+            avatarBase64,
+            name,
+            ip,
+            engineState,
+            command,
+            serverName,
+            serverColor,
+            clientId = "",
+            engineType = ""
+        ) {
+            createServerPill(serverName, serverColor);
+
+            const lang = document.documentElement.lang || "en";
+            const t = LANG_TEXT[lang] || LANG_TEXT.en;
+
+            const isActive = String(engineState).toLowerCase() === "active" || engineState === true;
+            const stateLabel = isActive ? (t.state_active || "Active") : (t.state_inactive || "Not Active");
+            const stateClass = isActive ? "state-active" : "state-inactive";
+
+            const row = document.createElement("div");
+            row.className = "log-row";
+            row.dataset.server = serverName;
+            row.dataset.clientid = clientId || "";
+            row.dataset.ip = ip || "";
+
+            row.innerHTML = `
+                    <div class="log-select">
+                        <input type="checkbox" class="row-checkbox checkbox-sm">
+                        <img class="avatar" src="data:image/png;base64,${avatarBase64}" alt="" />
+                    </div>
+                    <div class="client-cell" title="${name}">${name}</div>
+                    <div class="ip-cell" title="${ip}">${ip}</div>
+                    <div class="state-cell">
+                        <span class="state-pill ${stateClass}">${stateLabel}</span>
+                    </div>
+                    <div class="command-cell" title="${command}">${command}</div>
+                    <div class="type-cell" title="${engineType}">${engineType || "-"}</div>
+                `;
+
+            logBody.appendChild(row);
+            applyFilters();
+        }
+
+        document.querySelector(".wrap").addEventListener("mousedown", e => {
+            if (e.button !== 0) return; // left button only
+
+            const target = e.target;
+            const tag = target.tagName.toLowerCase();
+
+            // Do NOT start drag if click is on an interactive element
+            const interactiveTags = ["input", "button", "select", "textarea", "a", "label", "svg", "path", "span"];
+            if (interactiveTags.includes(tag)) return;
+
+            // Or inside something you mark as "no drag"
+            if (target.closest(".no-drag")) return;
+
+            // Now this is a "background" click → drag the form
+            e.preventDefault();
+            try {
+                window.chrome.webview.hostObjects.enghost.startdrag();
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+
+        function updateClientEngineRow(clientId, engineState, command, engineType) {
+            if (!clientId) {
+                console.warn("updateClientEngineRow called without clientId");
+                return;
+            }
+
+            // find the row for this client
+            const rows = document.querySelectorAll(".log-row");
+            let row = null;
+            rows.forEach(r => {
+                if ((r.dataset.clientid || "") === String(clientId)) {
+                    row = r;
+                }
+            });
+
+            if (!row) {
+                console.warn("No row found for clientId:", clientId);
+                return;
+            }
+
+            // normalize engineState
+            const lang = document.documentElement.lang || "en";
+            const t = (typeof LANG_TEXT !== "undefined" && LANG_TEXT[lang]) ? LANG_TEXT[lang] : LANG_TEXT.en;
+
+            const isActive =
+                engineState === true ||
+                String(engineState).toLowerCase() === "active" ||
+                String(engineState).toLowerCase() === "running";
+
+            const stateLabel = isActive ? (t.state_active || "Active")
+                : (t.state_inactive || "Not Active");
+            const stateClass = isActive ? "state-active" : "state-inactive";
+
+            // update state cell
+            const stateCell = row.querySelector(".state-cell");
+            if (stateCell) {
+                stateCell.innerHTML = `<span class="state-pill ${stateClass}">${stateLabel}</span>`;
+            }
+
+            // update command cell
+            const commandCell = row.querySelector(".command-cell");
+            if (commandCell) {
+                const cmdText = command || "";
+                commandCell.textContent = cmdText;
+                commandCell.title = cmdText;
+            }
+
+            // update type cell
+            const typeCell = row.querySelector(".type-cell");
+            if (typeCell) {
+                const typeText = engineType || "";
+                typeCell.textContent = typeText || "-";
+                typeCell.title = typeText;
+            }
+
+            // keep data-attributes in sync (optional but useful)
+            row.dataset.command = command || "";
+            row.dataset.enginetype = engineType || "";
+        }
+
+
+        // Disable context menu
+        window.addEventListener("contextmenu", e => e.preventDefault());
+
+        /* DEMO (can be removed) */
+            // const demoAvatar =
+            //     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+            // addClient(
+            //     demoAvatar,
+            //     "Client-01",
+            //     "192.168.1.10",
+            //     "Active",
+            //     "run_task --fast",
+            //     "Home",
+            //     "#4ade80",
+            //     "CLIENTID-01",
+            //     "Type A"
+            // );
+    </script>
+</body>
+
+</html>
